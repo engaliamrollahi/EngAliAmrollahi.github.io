@@ -1,34 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>خانه</title>
-  <link rel="icon" type="image/png" href="assets/image/icon/sun.png">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="وب‌سایت شخصی علی امراللهی؛ مهندس برق، سیستم‌های قدرت و انرژی‌های تجدیدپذیر">
+  <title>علی امراللهی | مهندس برق</title>
+  <link rel="icon" type="image/svg+xml" href="assets/image/icon/sun.svg">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
 </head>
 <body>
-  <header>
+  <a class="skip-link" href="#main" data-i18n="skip">رفتن به محتوای اصلی</a>
+  <header class="site-header">
     <div class="nav-container">
-      <div class="logo"><span>مهندس علی امراللهی</span></div>
-      <nav>
-        <a href="index.html">خانه</a>
-        <a href="about.html">درباره من</a>
-        <a href="skills.html">مهارت‌ها</a>
-        <a href="projects.html">پروژه‌ها</a>
-        <a href="contact.html">تماس</a>
+      <a class="brand" href="index.html" aria-label="علی امراللهی">
+        <span class="brand-mark">A<span>.</span></span>
+        <span class="brand-name" data-i18n="brand">علی امراللهی</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
+        <a class="active" href="index.html" data-i18n="nav_home">خانه</a>
+        <a href="about.html" data-i18n="nav_about">درباره من</a>
+        <a href="skills.html" data-i18n="nav_skills">مهارت‌ها</a>
+        <a href="projects.html" data-i18n="nav_projects">پروژه‌ها</a>
+        <a class="nav-contact" href="contact.html" data-i18n="nav_contact">تماس با من</a>
       </nav>
+      <div class="header-actions">
+        <label class="search-box" aria-label="جست‌وجو">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="siteSearch" type="search" placeholder="جست‌وجو..." data-i18n-placeholder="search_placeholder" autocomplete="off">
+        </label>
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language"><span id="flag">🇮🇷</span><span id="languageLabel">EN</span></button>
+      </div>
     </div>
+    <div class="search-results" id="searchResults" hidden></div>
   </header>
-  <section><h2>به وبسایت من خوش آمدید</h2><p style="text-align:center;">من علی امراللهی، مهندس برق و متخصص سیستم‌های قدرت و انرژی‌های تجدیدپذیر هستم.</p></section>
-  <footer>© 2025 علی امراللهی - تمامی حقوق محفوظ است.</footer>
-  <button id="themeBtn" class="theme-toggle" onclick="toggleTheme()">🌙</button>
-  <script src="assets/js/script.js"></script>
 
-<div id="language-switcher" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
-  <img src="https://flagcdn.com/w20/ir.png" alt="فارسی" onclick="setLanguage('fa')" style="cursor:pointer; margin:5px;">
-  <img src="https://flagcdn.com/w20/us.png" alt="English" onclick="setLanguage('en')" style="cursor:pointer; margin:5px;">
-</div>
+  <main id="main">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="status-dot"></span><span data-i18n="hero_eyebrow">مهندسی برق • سیستم‌های قدرت</span></span>
+        <h1><span data-i18n="hero_hello">سلام، من</span><br><span class="accent" data-i18n="hero_name">علی امراللهی</span> <span data-i18n="hero_title">هستم.</span></h1>
+        <p class="hero-lead" data-i18n="hero_desc">مهندس برق و دانشجوی دکتری مهندسی برق، گرایش قدرت؛ علاقه‌مند به انرژی‌های تجدیدپذیر، پایداری شبکه و کنترل هوشمند سیستم‌های قدرت.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="projects.html"><span data-i18n="view_projects">مشاهده پروژه‌ها</span><span aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href="contact.html" data-i18n="contact_cta">ارتباط با من</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>01</strong><span data-i18n="meta_power">سیستم‌های قدرت</span></div>
+          <div><strong>02</strong><span data-i18n="meta_renew">انرژی تجدیدپذیر</span></div>
+          <div><strong>03</strong><span data-i18n="meta_control">کنترل و بهینه‌سازی</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="نمای گرافیکی مهندسی برق">
+        <div class="visual-glow"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="energy-core"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M67 10 31 66h25l-4 44 38-61H64z"></path></svg></div>
+        <div class="floating-card card-top"><span class="mini-icon">⌁</span><span><b data-i18n="visual_grid">شبکه هوشمند</b><small>SMART GRID</small></span></div>
+        <div class="floating-card card-bottom"><span class="mini-icon">☼</span><span><b data-i18n="visual_energy">انرژی پاک</b><small>CLEAN ENERGY</small></span></div>
+        <div class="visual-caption"><span class="caption-line"></span><span data-i18n="visual_caption">ایده‌ها را به راهکار تبدیل می‌کنیم</span></div>
+      </div>
+    </section>
 
+    <section class="intro-band">
+      <div class="section-wrap intro-inner">
+        <p data-i18n="intro_text">تمرکز من بر تحلیل، بهره‌برداری و بهبود عملکرد سامانه‌های انرژی و توسعه راهکارهای مهندسی برای شبکه‌های برق پایدار است.</p>
+        <a class="text-link" href="about.html"><span data-i18n="more_about">بیشتر درباره من</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section-wrap highlights">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="focus_label">حوزه‌های تمرکز</span><h2 data-i18n="focus_title">مهندسی با نگاه به آینده</h2></div>
+        <p data-i18n="focus_desc">ترکیبی از دانش سیستم‌های قدرت، تجربه عملی و علاقه به فناوری‌های نو.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><div class="feature-icon">ϟ</div><h3 data-i18n="feature1_title">سیستم‌های قدرت</h3><p data-i18n="feature1_desc">تحلیل شبکه، پایداری ولتاژ و فرکانس و ارزیابی عملکرد سامانه‌های قدرت.</p><a href="skills.html" class="card-link" data-i18n="explore">بیشتر بدانید ↗</a></article>
+        <article class="feature-card"><span class="feature-number">02</span><div class="feature-icon">☼</div><h3 data-i18n="feature2_title">انرژی‌های تجدیدپذیر</h3><p data-i18n="feature2_desc">بهره‌برداری نیروگاه خورشیدی و بررسی روش‌های افزایش کارایی تولید.</p><a href="projects.html" class="card-link" data-i18n="explore">بیشتر بدانید ↗</a></article>
+        <article class="feature-card"><span class="feature-number">03</span><div class="feature-icon">⌘</div><h3 data-i18n="feature3_title">کنترل و بهینه‌سازی</h3><p data-i18n="feature3_desc">علاقه‌مند به کنترل تطبیقی، مدل‌سازی و راهکارهای هوشمند در شبکه برق.</p><a href="projects.html" class="card-link" data-i18n="explore">بیشتر بدانید ↗</a></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">A<span>.</span></span><span class="brand-name" data-i18n="brand">علی امراللهی</span></a><p data-i18n="footer_note">مهندسی برق؛ از تحلیل تا راهکار</p><span>© <span id="year">2026</span> <span data-i18n="copyright">تمامی حقوق محفوظ است.</span></span></div></footer>
+  <button id="themeBtn" class="theme-toggle" type="button" aria-label="تغییر پوسته"><span id="themeIcon">☾</span></button>
 </body>
 </html>
