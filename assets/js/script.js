@@ -56,7 +56,7 @@
     const email = $('#email').value.trim();
     const message = $('#message').value.trim();
     // Set the real destination email before publishing the site.
-    const destination = 'YOUR_EMAIL@example.com';
+    const destination = 'Generals609@Gmail.com';
     if (destination.includes('YOUR_EMAIL')) {
       const note = $('#formNote');
       if (note) note.textContent = lang === 'fa'
