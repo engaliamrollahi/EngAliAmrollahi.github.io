@@ -2,68 +2,67 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="وب‌سایت شخصی علی امراللهی؛ مهندس برق، پژوهشگر سیستم‌های قدرت و انرژی‌های تجدیدپذیر.">
-<meta name="theme-color" content="#07132f">
-<title>علی امراللهی | مهندس برق و پژوهشگر انرژی</title>
-<link rel="icon" href="assets/images/sun.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css">
-<script defer src="assets/js/script.js"></script>
+<meta name="theme-color" content="#06122d"><meta name="description" content="وب‌سایت شخصی علی امراللهی؛ مهندس برق، پژوهشگر سیستم‌های قدرت و انرژی‌های تجدیدپذیر.">
+<title>علی امراللهی | مهندس برق و پژوهشگر</title>
+<link rel="icon" href="assets/image/icon/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css"><script src="assets/js/script.js" defer></script>
 </head>
 <body>
-<div class="progress" id="progress"></div>
-<header class="site-header">
-  <a class="brand" href="index.html" aria-label="صفحه اصلی">
-    <span class="brand-mark">⚡</span><span><b data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</b><small data-fa="مهندس برق | پژوهشگر انرژی" data-en="Electrical Engineer | Energy Researcher">مهندس برق | پژوهشگر انرژی</small></span>
-  </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="صفحه اصلی"><span class="brand-emblem">⚡</span><span><b data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</b><small>Ali Amrollahi</small></span></a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو">☰</button>
   <nav class="nav" id="nav">
-    <a class="active" href="index.html" data-fa="خانه" data-en="Home">خانه</a>
-    <a href="about.html" data-fa="درباره من" data-en="About">درباره من</a>
-    <a href="projects.html" data-fa="پروژه‌ها و پژوهش" data-en="Projects & Research">پروژه‌ها و پژوهش</a>
-    <a href="skills.html" data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</a>
-    <a href="contact.html" data-fa="تماس با من" data-en="Contact">تماس با من</a>
+    <a class="active" href="#home" data-fa="⌂ خانه" data-en="⌂ Home">⌂ خانه</a>
+    <a href="#about" data-fa="♟ درباره من" data-en="♟ About">♟ درباره من</a>
+    <a href="#projects" data-fa="⚙ پروژه‌ها" data-en="⚙ Projects">⚙ پروژه‌ها</a>
+    <a href="#skills" data-fa="▥ مهارت‌ها" data-en="▥ Skills">▥ مهارت‌ها</a>
+    <a href="#contact" data-fa="✉ تماس با من" data-en="✉ Contact">✉ تماس با من</a>
   </nav>
-  <div class="header-tools">
-    <button class="tool-btn" id="langToggle" aria-label="Change language">🇮🇷 FA</button>
-    <button class="tool-btn" id="themeToggle" aria-label="Change theme">☀️</button>
+  <div class="tools">
+    <button id="themeToggle" class="theme-toggle" aria-label="تغییر پوسته"><span id="themeIcon">☾</span><span>☀</span></button>
+    <button id="langToggle" class="lang-toggle" aria-label="Change language"><span id="flag">🇮🇷</span><span id="langLabel">EN</span><span>⌄</span></button>
+    <label class="search"><input id="searchInput" type="search" placeholder="جست‌وجو در سایت..." data-fa-placeholder="جست‌وجو در سایت..." data-en-placeholder="Search this site..."><span>⌕</span></label>
   </div>
 </header>
-<main>
-<section class="hero section-wrap">
+<main id="home">
+<section class="hero wrap">
+  <div class="hero-photo reveal">
+    <div class="photo-orbit orbit-one"></div><div class="photo-orbit orbit-two"></div>
+    <div class="photo-frame"><img id="profilePhoto" src="assets/image/profile.jpg" alt="عکس واقعی علی امراللهی" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid'"><div id="photoFallback" class="photo-fallback"><span>AA</span><small data-fa="عکس اصلی خود را در این مسیر قرار دهید" data-en="Place your original photo here">عکس اصلی خود را در این مسیر قرار دهید</small></div></div>
+    <div class="photo-chip"><span class="live-dot"></span><span data-fa="مهندس برق • پژوهشگر" data-en="Electrical Engineer • Researcher">مهندس برق • پژوهشگر</span></div>
+  </div>
   <div class="hero-copy reveal">
-    <span class="eyebrow"><span class="pulse"></span><span data-fa="مهندسی برق • سیستم‌های قدرت • انرژی پاک" data-en="Electrical Engineering • Power Systems • Clean Energy">مهندسی برق • سیستم‌های قدرت • انرژی پاک</span></span>
-    <h1><span data-fa="سلام، من" data-en="Hello, I'm">سلام، من</span><br><em data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</em></h1>
-    <h2 data-fa="مهندس برق و پژوهشگر حوزه انرژی‌های تجدیدپذیر" data-en="Electrical Engineer & Renewable Energy Researcher">مهندس برق و پژوهشگر حوزه انرژی‌های تجدیدپذیر</h2>
-    <p data-fa="علاقه‌مند به سیستم‌های قدرت، نیروگاه‌های خورشیدی، کنترل تطبیقی و راهکارهای هوشمند برای شبکه برق پایدارتر." data-en="Interested in power systems, photovoltaic plants, adaptive control, and intelligent solutions for a more resilient power grid.">علاقه‌مند به سیستم‌های قدرت، نیروگاه‌های خورشیدی، کنترل تطبیقی و راهکارهای هوشمند برای شبکه برق پایدارتر.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="projects.html" data-fa="مشاهده پژوهش‌ها ↗" data-en="Explore research ↗">مشاهده پژوهش‌ها ↗</a>
-      <a class="btn secondary" href="contact.html" data-fa="ارتباط با من" data-en="Get in touch">ارتباط با من</a>
-    </div>
-    <div class="hero-tags"><span>⚡ Power Systems</span><span>☀️ Renewable Energy</span><span>⌁ MATLAB / Simulink</span></div>
+    <div class="pill"><span class="live-dot"></span><span data-fa="مهندسی برق | سیستم‌های قدرت" data-en="Electrical Engineering | Power Systems">مهندسی برق | سیستم‌های قدرت</span></div>
+    <h1><span data-fa="علی" data-en="Ali">علی</span> <em data-fa="امراللهی" data-en="Amrollahi">امراللهی</em></h1>
+    <h2 data-fa="مهندس برق و پژوهشگر علاقه‌مند به انرژی‌های نو" data-en="Electrical Engineer & Researcher in Renewable Energy">مهندس برق و پژوهشگر علاقه‌مند به انرژی‌های نو</h2>
+    <p data-fa="تلاش برای ساخت آینده‌ای پایدارتر با دانش، نوآوری و انرژی پاک؛ با تمرکز بر سیستم‌های قدرت، نیروگاه‌های خورشیدی و کنترل هوشمند شبکه." data-en="Building a more sustainable future through knowledge, innovation, and clean energy—with a focus on power systems, solar plants, and intelligent grid control.">تلاش برای ساخت آینده‌ای پایدارتر با دانش، نوآوری و انرژی پاک؛ با تمرکز بر سیستم‌های قدرت، نیروگاه‌های خورشیدی و کنترل هوشمند شبکه.</p>
+    <div class="hero-actions"><a class="btn primary" href="#projects" data-fa="مشاهده پروژه‌ها ↙" data-en="Explore projects ↙">مشاهده پروژه‌ها ↙</a><a class="btn secondary" href="#contact" data-fa="ارتباط با من" data-en="Get in touch">ارتباط با من</a></div>
+    <div class="hero-tags"><span>⚡ <b data-fa="سیستم‌های قدرت" data-en="Power Systems">سیستم‌های قدرت</b></span><span>☀ <b data-fa="انرژی تجدیدپذیر" data-en="Renewables">انرژی تجدیدپذیر</b></span><span>⌁ <b data-fa="کنترل تطبیقی" data-en="Adaptive Control">کنترل تطبیقی</b></span></div>
   </div>
-  <div class="hero-visual reveal">
-    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-    <div class="portrait-frame"><img src="assets/images/ali-portrait.jpg" alt="عکس ارسالی علی امراللهی"></div>
-    <div class="floating-card card-top"><span class="mini-icon">☀</span><span data-fa="انرژی پاک، آینده روشن" data-en="Clean energy, brighter future">انرژی پاک، آینده روشن</span></div>
-    <div class="floating-card card-bottom"><span class="status-dot"></span><span data-fa="در مسیر یادگیری و نوآوری" data-en="Learning & innovating">در مسیر یادگیری و نوآوری</span></div>
-  </div>
-  <div class="hero-glow"></div>
+  <div class="clean-badge"><span class="leaf">❧</span><div><b data-fa="انرژی پاک، آینده روشن" data-en="Clean Energy, Brighter Future">انرژی پاک، آینده روشن</b><small>Clean Energy, Brighter Future</small></div></div>
+  <div class="hero-sun"></div>
 </section>
-<section class="stats section-wrap reveal">
-  <div class="stat"><b>01</b><span data-fa="سیستم‌های قدرت" data-en="Power systems">سیستم‌های قدرت</span></div>
-  <div class="stat"><b>02</b><span data-fa="انرژی خورشیدی" data-en="Solar energy">انرژی خورشیدی</span></div>
-  <div class="stat"><b>03</b><span data-fa="کنترل و پایداری" data-en="Control & stability">کنترل و پایداری</span></div>
-  <div class="stat"><b>04</b><span data-fa="پژوهش کاربردی" data-en="Applied research">پژوهش کاربردی</span></div>
+<section class="stats wrap reveal">
+  <div class="stat"><span class="stat-icon gold">🏆</span><div><b data-fa="تجربه عملی" data-en="Field Experience">تجربه عملی</b><small data-fa="بهره‌برداری نیروگاه خورشیدی" data-en="Solar plant operations">بهره‌برداری نیروگاه خورشیدی</small></div></div>
+  <div class="stat"><span class="stat-icon">▣</span><div><b data-fa="پروژه‌های مهندسی" data-en="Engineering Projects">پروژه‌های مهندسی</b><small data-fa="تحلیل، پایش و بهبود عملکرد" data-en="Analysis, monitoring & improvement">تحلیل، پایش و بهبود عملکرد</small></div></div>
+  <div class="stat"><span class="stat-icon">🎓</span><div><b data-fa="دکتری مهندسی برق" data-en="PhD in Electrical Engineering">دکتری مهندسی برق</b><small data-fa="دانشگاه یزد" data-en="University of Yazd">دانشگاه یزد</small></div></div>
+  <div class="stat"><span class="stat-icon">⚙</span><div><b data-fa="حوزه تخصص" data-en="Specialization">حوزه تخصص</b><small data-fa="قدرت و انرژی‌های تجدیدپذیر" data-en="Power & renewable energy">قدرت و انرژی‌های تجدیدپذیر</small></div></div>
 </section>
-<section class="section-wrap content-section">
-  <div class="section-heading reveal"><div><span class="eyebrow" data-fa="حوزه‌های تمرکز" data-en="FOCUS AREAS">حوزه‌های تمرکز</span><h2 data-fa="مهندسی برای آینده‌ای هوشمندتر" data-en="Engineering a smarter energy future">مهندسی برای آینده‌ای هوشمندتر</h2></div><a class="text-link" href="projects.html" data-fa="همه پژوهش‌ها ←" data-en="All research →">همه پژوهش‌ها ←</a></div>
-  <div class="feature-grid">
-    <article class="feature-card reveal"><div class="feature-icon">☀</div><h3 data-fa="نیروگاه‌های خورشیدی" data-en="Solar power plants">نیروگاه‌های خورشیدی</h3><p data-fa="پایش عملکرد، تحلیل بهره‌برداری و بهبود قابلیت اطمینان سامانه‌های فتوولتائیک." data-en="Performance monitoring, operational analysis, and reliability improvement for photovoltaic systems.">پایش عملکرد، تحلیل بهره‌برداری و بهبود قابلیت اطمینان سامانه‌های فتوولتائیک.</p><a href="projects.html" data-fa="بیشتر بدانید ↗" data-en="Learn more ↗">بیشتر بدانید ↗</a></article>
-    <article class="feature-card reveal"><div class="feature-icon">⌁</div><h3 data-fa="کنترل تطبیقی و پایداری" data-en="Adaptive control & stability">کنترل تطبیقی و پایداری</h3><p data-fa="بررسی پشتیبانی توان اکتیو و راکتیو برای بهبود پایداری ولتاژ و فرکانس شبکه." data-en="Investigating active and reactive power support to improve grid voltage and frequency stability.">بررسی پشتیبانی توان اکتیو و راکتیو برای بهبود پایداری ولتاژ و فرکانس شبکه.</p><a href="projects.html" data-fa="بیشتر بدانید ↗" data-en="Learn more ↗">بیشتر بدانید ↗</a></article>
-    <article class="feature-card reveal"><div class="feature-icon">◈</div><h3 data-fa="مدل‌سازی و شبیه‌سازی" data-en="Modeling & simulation">مدل‌سازی و شبیه‌سازی</h3><p data-fa="مدل‌سازی سامانه‌های انرژی و ارزیابی راهکارهای کنترلی با MATLAB و Simulink." data-en="Modeling energy systems and evaluating control strategies with MATLAB and Simulink.">مدل‌سازی سامانه‌های انرژی و ارزیابی راهکارهای کنترلی با MATLAB و Simulink.</p><a href="skills.html" data-fa="مشاهده مهارت‌ها ↗" data-en="View skills ↗">مشاهده مهارت‌ها ↗</a></article>
-  </div>
+<section class="dashboard wrap">
+  <article class="panel about-panel reveal" id="about"><div class="panel-title"><span class="title-icon">♟</span><h3 data-fa="درباره من" data-en="About Me">درباره من</h3></div><p data-fa="من علی امراللهی، مهندس برق و دانشجوی دکتری مهندسی برق، گرایش قدرت در دانشگاه یزد هستم. به توسعه راهکارهای نوین در انرژی‌های تجدیدپذیر، پایداری شبکه و کنترل هوشمند علاقه دارم." data-en="I'm Ali Amrollahi, an electrical engineer and PhD student in Power Systems at the University of Yazd. My interests include renewable energy, grid stability, and intelligent control.">من علی امراللهی، مهندس برق و دانشجوی دکتری مهندسی برق، گرایش قدرت در دانشگاه یزد هستم. به توسعه راهکارهای نوین در انرژی‌های تجدیدپذیر، پایداری شبکه و کنترل هوشمند علاقه دارم.</p><a class="small-link" href="#contact" data-fa="بیشتر درباره من ↗" data-en="More about me ↗">بیشتر درباره من ↗</a><div class="tower-art" aria-hidden="true">ϟ</div></article>
+  <article class="panel projects-panel reveal" id="projects"><div class="panel-title"><span class="title-icon">▣</span><h3 data-fa="پروژه‌های منتخب" data-en="Selected Projects">پروژه‌های منتخب</h3></div><div class="project-mini"><div class="solar-art"><div class="solar-grid"></div><span>☀</span></div><div><b data-fa="کنترل تطبیقی توان اکتیو و راکتیو" data-en="Adaptive Active & Reactive Power Control">کنترل تطبیقی توان اکتیو و راکتیو</b><p data-fa="پژوهش درباره پایداری ولتاژ و فرکانس در شبکه توزیع دارای نیروگاه خورشیدی." data-en="Research on voltage and frequency stability in distribution grids with solar generation.">پژوهش درباره پایداری ولتاژ و فرکانس در شبکه توزیع دارای نیروگاه خورشیدی.</p><a href="#contact" class="small-link" data-fa="مشاهده جزئیات ↗" data-en="View details ↗">مشاهده جزئیات ↗</a></div></div><div class="project-mini second"><div class="project-symbol">⌁</div><div><b data-fa="پایش و بهبود عملکرد نیروگاه" data-en="Solar Plant Monitoring">پایش و بهبود عملکرد نیروگاه</b><p data-fa="تحلیل وضعیت بهره‌برداری، پایش تجهیزات و شناسایی فرصت‌های بهبود." data-en="Operational analysis, equipment monitoring, and identifying improvement opportunities.">تحلیل وضعیت بهره‌برداری، پایش تجهیزات و شناسایی فرصت‌های بهبود.</p></div></div></article>
+  <article class="panel skills-panel reveal" id="skills"><div class="panel-title"><span class="title-icon">▥</span><h3 data-fa="حوزه‌های مهارتی" data-en="Focus Areas">حوزه‌های مهارتی</h3></div>
+    <div class="skill"><div><span>Power Systems</span><b>●</b></div><div class="track"><span style="--level:90%"></span></div></div>
+    <div class="skill"><div><span>Renewable Energy</span><b>●</b></div><div class="track"><span style="--level:88%"></span></div></div>
+    <div class="skill"><div><span>MATLAB / Simulink</span><b>●</b></div><div class="track"><span style="--level:75%"></span></div></div>
+    <div class="skill"><div><span>Adaptive Control</span><b>●</b></div><div class="track"><span style="--level:72%"></span></div></div>
+    <p class="note" data-fa="نوارها نمایشی‌اند؛ درصدها را مطابق سطح واقعی مهارت خود تنظیم کنید." data-en="These bars are illustrative; adjust them to reflect your actual proficiency.">نوارها نمایشی‌اند؛ درصدها را مطابق سطح واقعی مهارت خود تنظیم کنید.</p>
+  </article>
 </section>
-<section class="cta section-wrap reveal"><div><span class="eyebrow" data-fa="همکاری و ارتباط" data-en="COLLABORATION">همکاری و ارتباط</span><h2 data-fa="ایده‌ای برای همکاری دارید؟" data-en="Have an idea to collaborate?">ایده‌ای برای همکاری دارید؟</h2><p data-fa="برای گفت‌وگو درباره پژوهش، پروژه‌های مهندسی یا انرژی‌های پاک پیام بدهید." data-en="Reach out to discuss research, engineering projects, or clean energy.">برای گفت‌وگو درباره پژوهش، پروژه‌های مهندسی یا انرژی‌های پاک پیام بدهید.</p></div><a class="btn primary" href="contact.html" data-fa="تماس با من ↗" data-en="Contact me ↗">تماس با من ↗</a></section>
+<section class="contact-strip wrap reveal" id="contact"><div><span class="eyebrow" data-fa="همکاری و ارتباط" data-en="Connect & Collaborate">همکاری و ارتباط</span><h2 data-fa="ایده‌ای برای همکاری دارید؟" data-en="Have an idea to collaborate?">ایده‌ای برای همکاری دارید؟</h2><p data-fa="برای گفت‌وگو درباره پژوهش، مهندسی برق یا انرژی‌های پاک خوشحال می‌شوم در ارتباط باشیم." data-en="I'd be glad to connect about research, electrical engineering, or clean energy.">برای گفت‌وگو درباره پژوهش، مهندسی برق یا انرژی‌های پاک خوشحال می‌شوم در ارتباط باشیم.</p></div><a class="btn primary" href="mailto:">✉ <span data-fa="شروع ارتباط" data-en="Start a conversation">شروع ارتباط</span></a></section>
 </main>
-<footer class="footer section-wrap"><span>© <span id="year"></span> <span data-fa="علی امراللهی — همه حقوق محفوظ است." data-en="Ali Amrollahi — All rights reserved.">علی امراللهی — همه حقوق محفوظ است.</span></span><a href="#top" data-fa="بازگشت به بالا ↑" data-en="Back to top ↑">بازگشت به بالا ↑</a></footer>
+<footer class="footer wrap"><a class="brand" href="#home"><span class="brand-emblem">⚡</span><span><b>علی امراللهی</b><small>Ali Amrollahi</small></span></a><span data-fa="ساخته‌شده با علاقه به مهندسی و انرژی پاک" data-en="Built with a passion for engineering and clean energy">ساخته‌شده با علاقه به مهندسی و انرژی پاک</span><span>© <span id="year"></span></span></footer>
+<div class="social-rail"><a href="https://github.com/engaliamrollahi" aria-label="GitHub" title="GitHub">⌘</a><a href="#contact" aria-label="LinkedIn" title="LinkedIn">in</a><a href="#contact" aria-label="Email" title="Email">✉</a></div>
+<button class="to-top" id="toTop" aria-label="بازگشت به بالا">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>
