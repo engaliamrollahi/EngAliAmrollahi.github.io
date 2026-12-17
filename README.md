@@ -1,11 +1,11 @@
-# Ali Amrollahi — Personal Portfolio
+# وب‌سایت شخصی علی امراللهی
 
-Responsive Persian/English portfolio for GitHub Pages, using static HTML, CSS, and JavaScript only.
+این مخزن با الگوی پوشه‌بندی مخزن مرجع `oldpersiangames.github.io` مرتب شده است: `components`, `composables`, `content/blog`, `i18n/locales`, `layouts`, `pages`, `public`, `scripts`, `server` و فایل‌های پیکربندی در ریشه.
 
-- `index.html`: home page
-- `pages/`: About, Projects, Skills, Contact
-- `assets/css/style.css`: responsive visual design and animations
-- `assets/js/script.js`: language/theme toggle and live public GitHub repository list
-- Preserve the original portrait at `assets/images/ali-portrait.jpg`
+## نمایش مستقیم در GitHub Pages
+فایل `index.html` در ریشه، ورودی مستقیم GitHub Pages است و فایل‌های استاتیک را از `public/assets/` می‌خواند.
 
-No PHP, personal contact details, or unsupported skill percentages are used. The public repository cards use GitHub's public API and fall back to the profile link if unavailable.
+## توسعه با Nuxt
+نیازمند Node.js است: `npm install` سپس `npm run dev`. برای خروجی استاتیک: `npm run generate`.
+
+**نکته:** GitHub Pages کد PHP یا سرور Nuxt را اجرا نمی‌کند؛ برای استفاده از نسخه Nuxt باید خروجی استاتیک تولید و پوشه خروجی منتشر شود.
