@@ -1,15 +1,18 @@
-# وب‌سایت شخصی علی امراللهی
+# Ali Amrollahi — Animated Portfolio
 
-این مخزن با الگوی پوشه‌بندی مخزن مرجع `oldpersiangames.github.io` مرتب شده است: `components`, `composables`, `content/blog`, `i18n/locales`, `layouts`, `pages`, `public`, `scripts`, `server` و فایل‌های پیکربندی در ریشه.
+نسخه چندفایلی و سازگار با GitHub Pages؛ شامل HTML/CSS/JavaScript مستقیم، بدون نیاز به build یا PHP.
 
-## نمایش مستقیم در GitHub Pages
-فایل `index.html` در ریشه، ورودی مستقیم GitHub Pages است و فایل‌های استاتیک را از `public/assets/` می‌خواند.
+## ساختار
 
-## توسعه با Nuxt
-نیازمند Node.js است: `npm install` سپس `npm run dev`. برای خروجی استاتیک: `npm run generate`.
+- `index.html` — صفحه اصلی و بخش‌های معرفی، پژوهش، مهارت‌ها، پروژه‌ها و تماس
+- `pages/about.html` — درباره من
+- `pages/research.html` — پژوهش
+- `pages/skills.html` — حوزه‌های فنی
+- `pages/projects.html` — پروژه‌ها
+- `pages/contact.html` — تماس
+- `assets/css/style.css` — طراحی واکنش‌گرا و انیمیشن‌ها
+- `assets/js/script.js` — تعامل‌ها، تم روشن/تاریک، زبان، ذرات و بارگذاری مخزن‌های GitHub
+- `assets/images/ali-portrait.webp` — پرتره جاسازی‌شده از نسخه قبلی، به‌صورت فایل جداگانه
 
-**نکته:** GitHub Pages کد PHP یا سرور Nuxt را اجرا نمی‌کند؛ برای استفاده از نسخه Nuxt باید خروجی استاتیک تولید و پوشه خروجی منتشر شود.
-
-
-## نکتهٔ انتشار روی GitHub Pages
-اگر در Settings → Pages منبع انتشار روی شاخهٔ `main` و پوشهٔ ریشه (`/(root)`) است، فایل `index.html` ریشه مستقیماً اجرا می‌شود و مسیر فایل‌های استاتیک باید `/public/assets/...` باشد. این نسخه مسیرهای صفحهٔ اصلی را اصلاح می‌کند. GitHub Pages کد PHP یا سرور Nuxt را اجرا نمی‌کند.
+## انتشار
+تمام محتوا را در ریشه مخزن GitHub Pages قرار دهید و فایل‌های موجود را فقط پس از تهیه نسخه پشتیبان جایگزین کنید. این پروژه از قابلیت‌های build-time فریم‌ورک Nuxt نمونه استفاده نمی‌کند؛ فقط ساختار پوشه‌بندی متعارف و ایده‌های انیمیشن را به‌شکل سازگار با GitHub Pages پیاده می‌کند.
