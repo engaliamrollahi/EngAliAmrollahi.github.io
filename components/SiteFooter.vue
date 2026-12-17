@@ -1,1 +1,0 @@
-<template><footer class="footer wrap"><a class="brand" href="/#home"><span class="logo">A.</span><span>علی امراللهی<small>Electrical Engineering</small></span></a><p>طراحی‌شده با تمرکز بر مهندسی، سادگی و حرکت.</p><div class="footright">© {{ new Date().getFullYear() }}</div></footer></template>
