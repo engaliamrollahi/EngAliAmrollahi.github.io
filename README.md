@@ -1,18 +1,24 @@
-# Ali Amrollahi — Animated Portfolio
+# وب‌سایت رزومه علی امراللهی
 
-نسخه چندفایلی و سازگار با GitHub Pages؛ شامل HTML/CSS/JavaScript مستقیم، بدون نیاز به build یا PHP.
-
-## ساختار
-
-- `index.html` — صفحه اصلی و بخش‌های معرفی، پژوهش، مهارت‌ها، پروژه‌ها و تماس
-- `pages/about.html` — درباره من
-- `pages/research.html` — پژوهش
-- `pages/skills.html` — حوزه‌های فنی
-- `pages/projects.html` — پروژه‌ها
-- `pages/contact.html` — تماس
-- `assets/css/style.css` — طراحی واکنش‌گرا و انیمیشن‌ها
-- `assets/js/script.js` — تعامل‌ها، تم روشن/تاریک، زبان، ذرات و بارگذاری مخزن‌های GitHub
-- `assets/images/ali-portrait.webp` — پرتره جاسازی‌شده از نسخه قبلی، به‌صورت فایل جداگانه
+نسخه استاتیک HTML/CSS/JavaScript و سازگار با GitHub Pages؛ بدون نیاز به build یا نصب فریم‌ورک.
 
 ## انتشار
-تمام محتوا را در ریشه مخزن GitHub Pages قرار دهید و فایل‌های موجود را فقط پس از تهیه نسخه پشتیبان جایگزین کنید. این پروژه از قابلیت‌های build-time فریم‌ورک Nuxt نمونه استفاده نمی‌کند؛ فقط ساختار پوشه‌بندی متعارف و ایده‌های انیمیشن را به‌شکل سازگار با GitHub Pages پیاده می‌کند.
+1. فایل ZIP را استخراج کنید.
+2. محتویات پوشه را در ریشه مخزن `engaliamrollahi.github.io` قرار دهید.
+3. فایل `index.html` باید در ریشه مخزن باشد.
+4. در GitHub بخش Settings → Pages، انتشار از شاخه اصلی و پوشه ریشه را تنظیم کنید.
+
+## ساختار
+- `index.html`: صفحه رزومه
+- `assets/css/style.css`: طراحی واکنش‌گرا و انیمیشن‌ها
+- `assets/js/script.js`: منوی موبایل، پوسته روشن/تاریک، ذرات و انیمیشن ورود
+- `assets/images/`: تصویرسازی‌های SVG محلی و آیکون سایت
+
+## نکته درباره صحت اطلاعات
+چند مورد رزومه آنلاین در این نسخه به‌صورت کلی آمده‌اند؛ سال دقیق تحصیل، تاریخ و عنوان دوره‌ها، و شرح کامل برخی پروژه‌ها پیش از انتشار رسمی باید با نسخه اصلی رزومه تطبیق داده شوند. تصاویر SVG داخل آرشیو هستند و برای نمایش نیاز به اینترنت ندارند؛ فونت Vazirmatn از Google Fonts بارگیری می‌شود و در صورت نبود اینترنت از فونت جایگزین استفاده می‌شود.
+
+
+## Visual assets
+- Solar, inverter, tracker, research, electronics, and favicon illustrations are local SVG files under `assets/images/`.
+- The hero attempts to load the original portrait from the public GitHub Pages site (`https://engaliamrollahi.github.io/assets/images/ali-portrait.webp`) and falls back to `portrait-placeholder.svg` if unavailable. The original portrait was not copied into this archive, so a fully offline ZIP will show the placeholder instead.
+- No generated/illustrated portrait is presented as the user's real photo.
