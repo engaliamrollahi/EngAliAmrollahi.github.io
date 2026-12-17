@@ -19,3 +19,16 @@
 .github-projects{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:780px){.github-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.github-projects{grid-template-columns:1fr}.github-card .project-image-link img{height:190px}}
+
+/* Refined brand mark and animated theme/language controls */
+.logo{padding:0;overflow:hidden;border:1px solid rgba(103,224,237,.45);background:linear-gradient(145deg,#173b60,#071426);transition:transform .35s var(--ease),box-shadow .35s}
+.logo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.brand:hover .logo{transform:translateY(-2px) rotate(-4deg);box-shadow:0 0 0 4px #52dfe51b,0 12px 30px #258be53a}
+.iconbtn.theme-toggle{display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--panel),var(--panel2));border-color:#5ca7ff66;box-shadow:inset 0 1px 0 #ffffff18,0 5px 16px #0002;transition:transform .3s,border-color .3s,box-shadow .3s}
+.iconbtn.theme-toggle:hover{transform:translateY(-2px) rotate(8deg);border-color:var(--cyan);box-shadow:0 0 0 4px #55dfe31b,0 8px 24px #258be52b}
+.theme-icon{display:grid;place-items:center;width:100%;height:100%;color:var(--cyan)}
+.theme-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #5ca7ff65);animation:icon-pop .35s var(--ease)}
+.language-toggle{display:flex;align-items:center;justify-content:center;gap:5px;min-width:64px;cursor:pointer;background:linear-gradient(135deg,var(--panel),var(--panel2));font-weight:800;letter-spacing:.02em;transition:transform .3s,border-color .3s,box-shadow .3s}
+.language-toggle:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 22px #258be52b}.lang-fa,.lang-en{color:var(--muted);transition:color .25s,transform .25s}.lang-fa.active,.lang-en.active{color:var(--cyan);text-shadow:0 0 12px #55dfe355}.lang-divider{color:var(--muted);opacity:.55}.github-card .project-image-link{min-height:180px}.github-card .project-image-link img{background:linear-gradient(135deg,#102b47,#1a2348)}
+@keyframes icon-pop{from{transform:scale(.6) rotate(-35deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}
+html[dir="ltr"] body{font-family:Inter,Arial,sans-serif}html[dir="ltr"] .header nav{gap:15px}html[dir="ltr"] .progress{right:auto;left:0}html[dir="ltr"] th,html[dir="ltr"] td{text-align:left}html[dir="ltr"] .timeline-card:after{left:auto;right:0}html[dir="ltr"] .task-grid li{padding-right:0;padding-left:18px}html[dir="ltr"] .task-grid li:before{right:auto;left:0}html[dir="ltr"] .job-top{padding-left:0;padding-right:52px}html[dir="ltr"] .section-head>span{letter-spacing:.05em}
