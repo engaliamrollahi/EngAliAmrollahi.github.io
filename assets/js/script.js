@@ -1,31 +1,146 @@
-(()=>{'use strict';document.documentElement.classList.add('js-ready');const $=s=>document.querySelector(s);const progress=$('#progress'),nav=$('#nav'),menu=$('#menu'),theme=$('#theme'),language=$('#language'),year=$('#year');if(year)year.textContent=new Date().getFullYear();if(menu&&nav)menu.addEventListener('click',()=>{nav.classList.toggle('open');menu.setAttribute('aria-expanded',nav.classList.contains('open')?'true':'false')});if(nav)nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/><path d="M16.5 3.2v4M14.5 5.2h4"/></svg>',sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
-const setTheme=light=>{document.body.classList.toggle('light',light);if(theme){theme.querySelector('.theme-icon').innerHTML=light?moon:sun;theme.setAttribute('aria-label',light?'فعال‌کردن تم تاریک':'فعال‌کردن تم روشن');theme.title=light?'تم تاریک':'تم روشن';}};setTheme(false);if(theme)theme.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
-// Bilingual interface: all original text nodes are preserved, so toggling back restores Persian exactly.
-const translations={
-'خانه':'Home','معرفی':'Profile','تحصیلات':'Education','سوابق کاری':'Experience','پروژه‌ها':'Projects','حوزه‌های فعالیت':'Fields','مهارت‌ها':'Skills','پروژه‌های دانشگاهی':'Academic Projects','رزومه حرفه‌ای و دانشگاهی':'Professional & Academic Portfolio','مهندسی برق | سیستم‌های قدرت | انرژی خورشیدی':'Electrical Engineering | Power Systems | Solar Energy','مهندس برق و دانشجوی دکتری مهندسی برق ـ گرایش قدرت':'Electrical Engineer & PhD Student in Power Systems','ترکیب تجربه بهره‌برداری و نگهداری نیروگاه خورشیدی با علاقه به پایداری شبکه، کنترل توان اکتیو و راکتیو و توسعه انرژی‌های تجدیدپذیر.':'Combining solar power plant operation and maintenance experience with research interests in grid stability, active/reactive power control, and renewable energy.','مشاهده سوابق':'View Experience','مشاهده سوابق ↓':'View Experience ↓','معرفی حرفه‌ای':'Professional Profile','از':'From','بهره‌برداری صنعتی':'Industrial Operations','تا پژوهش شبکه':'to Grid Research','اطلاعات کلی':'Overview','نام و نام خانوادگی':'Full Name','علی امراللهی':'Ali Amrollahi','حوزه تحصیلی':'Field of Study','مهندسی برق ـ قدرت':'Electrical Engineering — Power Systems','وضعیت تحصیلی':'Academic Status','دانشجوی دکتری':'PhD Student','دانشگاه':'University','دانشگاه یزد':'University of Yazd','حوزه حرفه‌ای':'Professional Field','بهره‌برداری نیروگاه خورشیدی':'Solar Power Plant Operations','مسیر':'Academic','آموزشی':'Journey','مقطع':'Degree','رشته و گرایش':'Field / Specialization','سال':'Period','وضعیت':'Status','دکتری':'PhD','کارشناسی ارشد':'M.Sc.','کارشناسی':'B.Sc.','شروع: ۱۴۰۵':'2026–Present','۱۴۰۵ تا کنون':'2026–Present','۱۴۰۳ تا ۱۴۰۵':'2024–2026','فارغ‌التحصیل':'Graduated','در حال تحصیل':'In Progress','تجربه در':'Experience in','محیط واقعی صنعت':'Industrial Operations','تجربه عملیاتی':'Operations','فنی و صنعتی':'Technical & Industrial','نیروگاه خورشیدی امید چادرملو':'Omid Chadormalu Solar Power Plant','نیروگاه سیکل ترکیبی چادرملو':'Chadormalu Combined-Cycle Power Plant','تجربه نیروگاهی':'Power Plant Experience','ابزار دقیق و کالیبراسیون':'Instrumentation & Calibration','پروژه‌های نرم‌افزاری':'Software Projects','پروژه‌ها در':'Projects on','پروژه GitHub':'GitHub Project','مشاهده مخزن و تصاویر پروژه ↗':'Open Repository & Project Images ↗','پروژه‌های دانشگاهی و فنی':'Academic & Technical Projects','توانمندی‌ها':'Capabilities','مهارت‌های':'Technical','فنی':'Skills','کنترل هوشمند و':'Intelligent Control &','پایداری شبکه':'Grid Stability','موضوع پژوهش دکتری':'PhD Research Topic','از تجهیزات نیروگاهی تا آزمایشگاه':'From Power Plant Equipment to Laboratory','ارتباط حرفه‌ای':'Contact','برای همکاری و گفت‌وگو درباره مهندسی برق و انرژی':'Connect on Electrical Engineering & Energy','بازگشت به بالا ↑':'Back to Top ↑','خانه':'Home','اطلاعات کلی':'Overview','تصویرسازی انرژی پاک':'Clean Energy Illustration','فارسی':'Persian','English':'English',
-'زمینه فعالیت من در نقطه اتصال مهندسی برق، بهره‌برداری نیروگاه خورشیدی و پژوهش در سیستم‌های قدرت قرار دارد. تجربه پایش تجهیزات، بررسی خطاها، پیگیری مشکلات ارتباطی اینورترها و تهیه گزارش‌های فنی، دیدی عملیاتی نسبت به عملکرد نیروگاه ایجاد کرده است.':'My work connects electrical engineering, solar power plant operations, and power systems research. Monitoring equipment, troubleshooting, investigating inverter communication issues, and preparing technical reports have provided practical insight into plant performance.',
-'در مسیر دانشگاهی، تمرکز پژوهشی من بر بررسی اثر کنترل تطبیقی توان اکتیو و راکتیو نیروگاه خورشیدی بر بهبود پایداری ولتاژ و فرکانس شبکه توزیع است. این موضوع در مرحله پژوهش و توسعه قرار دارد و نتایج شبیه‌سازی صرفاً پس از انجام و اعتبارسنجی گزارش خواهند شد.':'My academic research investigates how adaptive active and reactive power control of a solar plant can improve voltage and frequency stability in distribution networks. The work is ongoing; simulation results will be reported after testing and validation.',
-'فعالیت‌های مرتبط با پایش و عیب‌یابی تجهیزات نیروگاه خورشیدی و پیگیری رخدادهای عملیاتی.':'Monitoring and troubleshooting solar power plant equipment and following up on operational events.',
-'آشنایی و فعالیت در فضای عملیاتی نیروگاه سیکل ترکیبی و فرایندهای بهره‌برداری تجهیزات اصلی و کمکی.':'Experience in a combined-cycle power plant environment and the operation of main and auxiliary systems.',
-'تجربه مرتبط با ابزار دقیق و کالیبراسیون در محیط صنعتی، از جمله فعالیت‌های پروژه‌ای در واحد احیای مستقیم چادرملو و همکاری مرتبط با شرکت شاخص صنعت کویر. در حوزه ابزار دقیق، کالیبراسیون و تجهیزات کنترلی صنعتی.':'Industrial instrumentation and calibration experience, including project work at Chadormalu direct-reduction facilities and work associated with Shakhes Sanat Kavir.',
-'اپلیکیشن اندرویدی مهندسی و آموزشی برای مجتمع‌های معدنی و صنعتی؛ شامل کتابخانه فنی، آموزش تجهیزات و ابزارهای هوشمند.':'An engineering and training Android app for mining and industrial operations, with a technical library, equipment learning, and smart tools.',
-'بازی استراتژیک اندرویدی با صفحه دوبعدی و سه‌بعدی، شخصی‌سازی ارتش‌ها و هوش مصنوعی.':'An Android strategy chess game featuring 2D and 3D boards, army customization, and AI.',
-'دستیار هوشمند بدنسازی، تغذیه، برنامه تمرینی و پایش پیشرفت.':'An intelligent assistant for fitness, nutrition, workout planning, and progress tracking.',
-'بازی مشاعره فارسی با انتخاب شاعر، رقابت و امکانات هوشمند شعر.':'A Persian poetry game with poet selection, competitive play, and smart poetry features.',
-'اپلیکیشن برنامه‌ریزی هدف‌ها، زیرمرحله‌ها، آمار پیشرفت و دستیار هوشمند.':'A goal-planning app with subtasks, progress analytics, and an AI assistant.',
-'بازی فارسی اسم‌فامیل با قابلیت‌های تعاملی و ابزارهای هوشمند.':'A Persian Name–Family word game with interactive features and smart tools.',
-'اپلیکیشن اندرویدی و محتوای وب‌سایت شخصی مهندسی برق.':'An Android companion app and website content for an electrical engineering portfolio.',
-'ابزار ویندوزی برای نمایش دوباره فایل‌ها و پوشه‌های مخفی در مسیر جاری.':'A Windows utility to unhide files and folders in the current directory.',
-'ابزار گزارش وضعیت سلامت باتری.':'A utility that reports battery health status.','ابزار ساده نمایش آدرس IP.':'A simple IP address display utility.',
-'پروژه طراحی و ساخت سامانه تشخیص هوشمند.':'Design and implementation of an intelligent detection system.',
-'طراحی و بررسی مبدل جریان متناوب به جریان متناوب.':'Design and study of an AC–AC converter.',
-'سامانه ارسال اطلاعات موقعیت با پیامک.':'A system that sends location information by SMS.',
-'بررسی اثر کنترل تطبیقی نیروگاه خورشیدی بر پایداری ولتاژ و فرکانس شبکه توزیع.':'Study of adaptive solar-plant control for voltage and frequency stability in a distribution network.',
-'پایش وضعیت اینورترها و سامانه مانیتورینگ':'Monitoring inverters and the plant monitoring system','پیگیری اختلالات ارتباطی و شبکه تجهیزات':'Troubleshooting equipment communications and networking','بررسی آلارم‌ها، خطاها و افت عملکرد تجهیزات':'Investigating alarms, faults, and reduced equipment performance','همکاری در تعمیرات پیشگیرانه و بازدیدهای فنی':'Supporting preventive maintenance and technical inspections','پیگیری وضعیت ردیاب‌ها و حالت ایمن در شرایط باد':'Monitoring trackers and safe-position operation in windy conditions','ثبت و تدوین گزارش‌های روزانه و فنی':'Preparing daily and technical reports','بررسی تجهیزات شست‌وشوی پنل و جک‌های سرویس':'Inspecting panel-washing equipment and service jacks','بازرسی پنل‌ها و ثبت موارد مشکوک به ترک یا آسیب':'Inspecting panels and recording suspected cracks or damage',
-'آشنایی با مراحل راه‌اندازی، سنکرون‌کردن، بارگیری و توقف واحد':'Familiarity with unit startup, synchronization, loading, and shutdown','آشنایی با حفاظت‌ها، تریپ‌ها و پیگیری شرایط غیرعادی':'Familiarity with protections, trips, and abnormal-condition follow-up','شناخت سامانه‌های روغن‌کاری و تجهیزات کمکی':'Knowledge of lubrication systems and auxiliary equipment','آشنایی با کنترل توربین، شیرهای گاورنر و پایش عملکرد واحد':'Familiarity with turbine control, governor valves, and unit performance monitoring',
-'پایداری شبکه، اتصال منابع تجدیدپذیر، کنترل توان اکتیو و راکتیو':'Grid stability, renewable integration, active/reactive power control','پایش، بهره‌برداری، عیب‌یابی اولیه و نگهداری تجهیزات':'Monitoring, operation, initial troubleshooting, and equipment maintenance','ابزار دقیق، کالیبراسیون، PLC، پنوماتیک و فرایندهای صنعتی':'Instrumentation, calibration, PLCs, pneumatics, and industrial processes','مسیر پژوهشی در MATLAB / Simulink و تحلیل عملکرد سیستم':'Research work with MATLAB / Simulink and system performance analysis',
-'موضوع پژوهش دکتری':'PhD Research Topic','اثر کنترل تطبیقی توان اکتیو و راکتیو نیروگاه خورشیدی در بهبود پایداری ولتاژ و فرکانس شبکه توزیع':'Adaptive Active and Reactive Power Control of Solar Plants to Improve Voltage and Frequency Stability in Distribution Networks',
-'نیروگاه خورشیدی':'Solar Power Plant','اینورتر و پایش':'Inverters & Monitoring','ردیاب و نگهداری':'Trackers & Maintenance','الکترونیک و ابزار دقیق':'Electronics & Instrumentation','نمایه GitHub':'GitHub Profile','رزومه کامل آنلاین ↗':'Full Online Resume ↗','رزومه آنلاین ↗':'Online Resume ↗','از بهره‌برداری تا پژوهش':'From Operations to Research'};
-let textNodes=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode;if(n.nodeValue.trim())textNodes.push({n,fa:n.nodeValue})}let english=false;const translateText=(value)=>{let out=value;const keys=Object.keys(translations).sort((a,b)=>b.length-a.length);for(const k of keys){const escaped=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp('(?<![\\u0600-\\u06FF\\u200c])'+escaped+'(?![\\u0600-\\u06FF\\u200c])','g');out=out.replace(re,translations[k]);}return out;};const setLanguage=en=>{english=en;document.documentElement.lang=en?'en':'fa';document.documentElement.dir=en?'ltr':'rtl';for(const item of textNodes)item.n.nodeValue=en?translateText(item.fa):item.fa;if(language){language.classList.toggle('is-en',en);language.setAttribute('aria-label',en?'Switch to Persian':'Switch to English');language.innerHTML=en?'<span class="lang-fa">فا</span><span class="lang-divider">/</span><span class="lang-en active">EN</span>':'<span class="lang-fa active">فا</span><span class="lang-divider">/</span><span class="lang-en">EN</span>';}};if(language)language.addEventListener('click',()=>setLanguage(!english));
-const reveal=[...document.querySelectorAll('.reveal')];if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('visible'));const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max>0?scrollY/max*100:0)+'%'};window.addEventListener('scroll',onScroll,{passive:true});onScroll();const canvas=$('#particles'),ctx=canvas&&canvas.getContext('2d');if(canvas&&ctx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let w=0,h=0,points=[];const resize=()=>{w=canvas.width=innerWidth;h=canvas.height=innerHeight;points=Array.from({length:Math.min(55,Math.floor(w/25))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.24,r:Math.random()*1.5+.4}))};const draw=()=>{ctx.clearRect(0,0,w,h);for(const p of points){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(87,196,231,.42)';ctx.fill()}requestAnimationFrame(draw)};resize();window.addEventListener('resize',resize);draw()}})();
+/* ==========================================================
+   راه‌اندازی سایت: ترجمه، پوسته، منوی موبایل، انیمیشن و داده‌ها
+   ========================================================== */
+(() => {
+  'use strict';
+  // اطلاعات پروژه‌ها؛ آیکون‌ها همگی محلی هستند و بدون اینترنت نمایش داده می‌شوند.
+  const projects = [
+    {icon:'chadormalu',fa:'سوپر اپلیکیشن چادرملو',en:'Chadormalu Super App',catFa:'اپلیکیشن اندروید',catEn:'Android Application',descFa:'اپلیکیشن مهندسی و آموزشی برای محیط‌های معدنی و صنعتی، تجهیزات و محتوای تخصصی.',descEn:'An engineering and learning app for mining and industrial environments, equipment, and technical content.'},
+    {icon:'war-chess',fa:'شطرنج جنگی',en:'War Chess',catFa:'بازی اندروید',catEn:'Android Game',descFa:'بازی استراتژیک شطرنج با حالت‌های دوبعدی و سه‌بعدی و شخصی‌سازی ارتش‌ها.',descEn:'A strategy chess game featuring 2D and 3D modes and customizable armies.'},
+    {icon:'bashghahchi',fa:'باشگاه‌چی',en:'Bashghahchi',catFa:'سلامت و تناسب اندام',catEn:'Fitness & Wellness',descFa:'دستیار هوشمند تمرین، تغذیه، برنامه‌ریزی و پیگیری پیشرفت ورزشی.',descEn:'An intelligent assistant for workouts, nutrition, planning, and fitness progress.'},
+    {icon:'moshaereh',fa:'مشاعره',en:'Moshaereh',catFa:'بازی واژگانی',catEn:'Word & Poetry Game',descFa:'بازی فارسی مشاعره با محور شعر و رقابت واژگانی.',descEn:'A Persian poetry game built around verses and word-based competition.'},
+    {icon:'goal-list',fa:'لیست اهداف',en:'Goal List',catFa:'بهره‌وری شخصی',catEn:'Personal Productivity',descFa:'برنامه‌ریزی هدف‌ها، زیرمرحله‌ها، ثبت پیشرفت و دستیار هوشمند.',descEn:'Goal planning, subtasks, progress tracking, and an intelligent assistant.'},
+    {icon:'esm-famil',fa:'اسم‌فامیل',en:'Esm Famil',catFa:'بازی اندروید',catEn:'Android Game',descFa:'نسخه تعاملی بازی کلاسیک اسم‌فامیل با قابلیت‌های هوشمند و بازی گروهی.',descEn:'An interactive version of the classic Name-Family game with smart and multiplayer features.'},
+    {icon:'personal-app',fa:'اپلیکیشن وب‌سایت شخصی',en:'Personal Website App',catFa:'اندروید و وب',catEn:'Android & Web',descFa:'پروژه همراه وب‌سایت شخصی برای ارائه سوابق، پروژه‌ها و اطلاعات حرفه‌ای.',descEn:'A companion project for presenting professional profile, experience, and projects.'},
+    {icon:'unhider',fa:'UnHider',en:'UnHider',catFa:'ابزار ویندوز',catEn:'Windows Utility',descFa:'ابزار خط فرمان برای نمایش دوباره فایل‌ها و پوشه‌های مخفی در مسیر جاری.',descEn:'A command-line utility to unhide files and folders in the current directory.'},
+    {icon:'battery',fa:'Battery Health Reporter',en:'Battery Health Reporter',catFa:'ابزار ویندوز',catEn:'Windows Utility',descFa:'ابزار سبک برای تولید گزارش وضعیت سلامت باتری.',descEn:'A lightweight utility that reports battery health information.'},
+    {icon:'show-ip',fa:'Show IP',en:'Show IP',catFa:'ابزار شبکه',catEn:'Network Utility',descFa:'ابزار ساده برای نمایش آدرس IP سیستم.',descEn:'A simple utility for displaying the system IP address.'},
+    {icon:'website',fa:'وب‌سایت شخصی',en:'Personal Website',catFa:'وب‌سایت',catEn:'Website',descFa:'وب‌سایت رزومه و نمونه‌کارهای مهندسی، انرژی و توسعه نرم‌افزار.',descEn:'A portfolio website for engineering, energy, and software development.'}
+  ];
+  const skills = [
+    {icon:'☀',fa:'مدیریت نیروگاه خورشیدی',en:'Solar Plant Management',descFa:'بهره‌برداری، کنترل، پایش تجهیزات و پیگیری رخدادهای عملیاتی.',descEn:'Plant operations, control, equipment monitoring, and event follow-up.',tagsFa:['اتاق فرمان','مانیتورینگ','نگهداری'],tagsEn:['Control room','Monitoring','Maintenance']},
+    {icon:'⚡',fa:'مهندسی برق و سیستم‌های قدرت',en:'Electrical & Power Systems',descFa:'مبانی سیستم قدرت، اتصال منابع تجدیدپذیر و مطالعه پایداری شبکه.',descEn:'Power systems fundamentals, renewable integration, and grid stability.',tagsFa:['توان اکتیو/راکتیو','پایداری شبکه'],tagsEn:['Active/reactive power','Grid stability']},
+    {icon:'⌁',fa:'ابزار دقیق و اتوماسیون',en:'Instrumentation & Automation',descFa:'تجهیزات اندازه‌گیری، کالیبراسیون، PLC و سامانه‌های پنوماتیکی.',descEn:'Measurement devices, calibration, PLCs, and pneumatic systems.',tagsFa:['کالیبراسیون','PLC','پنوماتیک'],tagsEn:['Calibration','PLC','Pneumatics']},
+    {icon:'⌘',fa:'توسعه اندروید',en:'Android Development',descFa:'توسعه اپلیکیشن‌های کاربردی و بازی‌های اندرویدی در پروژه‌های شخصی.',descEn:'Building practical Android applications and games for personal projects.',tagsFa:['اپلیکیشن','بازی','Kotlin'],tagsEn:['Apps','Games','Kotlin']},
+    {icon:'⌘',fa:'توسعه وب',en:'Web Development',descFa:'طراحی وب‌سایت‌های واکنش‌گرا، HTML، CSS و JavaScript.',descEn:'Responsive websites using HTML, CSS, and JavaScript.',tagsFa:['HTML','CSS','JavaScript'],tagsEn:['HTML','CSS','JavaScript']},
+    {icon:'▤',fa:'گزارش‌نویسی و تحلیل فنی',en:'Technical Reporting & Analysis',descFa:'ثبت رخدادها، تدوین گزارش‌های فنی و تحلیل اولیه وضعیت تجهیزات.',descEn:'Event logging, technical reports, and initial equipment analysis.',tagsFa:['گزارش شیفت','عیب‌یابی'],tagsEn:['Shift reports','Troubleshooting']},
+    {icon:'∿',fa:'الکترونیک و مبدل‌ها',en:'Electronics & Converters',descFa:'تجربه آموزشی و پروژه‌ای در مدارهای الکترونیکی و مبدل AC–AC.',descEn:'Academic and project experience with electronic circuits and AC–AC conversion.',tagsFa:['مدار','الکترونیک قدرت'],tagsEn:['Circuits','Power electronics']},
+    {icon:'⌬',fa:'پژوهش و مدل‌سازی',en:'Research & Modeling',descFa:'مسیر پژوهشی در کنترل تطبیقی و مدل‌سازی با MATLAB / Simulink.',descEn:'Research direction in adaptive control and MATLAB / Simulink modeling.',tagsFa:['پژوهش دکتری','MATLAB'],tagsEn:['PhD research','MATLAB']}
+  ];
+  const projectGrid = document.getElementById('projectGrid');
+  const skillsGrid = document.getElementById('skillsGrid');
+  let language = document.documentElement.lang === 'en' ? 'en' : 'fa';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ساخت کارت پروژه‌ها با آیکون محلی اختصاصی، نه اسکرین‌شات مخزن
+  function renderProjects() {
+    projectGrid.innerHTML = projects.map((p, i) => `
+      <article class="project-card content-card reveal" style="--delay:${i * 45}ms">
+        <img class="project-icon" src="assets/images/project-icons/${p.icon}.svg" alt="${p.en} project icon" width="78" height="78">
+        <div><span class="project-category" data-fa="${p.catFa}" data-en="${p.catEn}">${p[language === 'fa' ? 'catFa' : 'catEn']}</span>
+        <h3 data-fa="${p.fa}" data-en="${p.en}">${p[language]}</h3><p data-fa="${p.descFa}" data-en="${p.descEn}">${p[language === 'fa' ? 'descFa' : 'descEn']}</p></div>
+      </article>`).join('');
+  }
+  // ساخت کارت مهارت‌ها و برچسب‌های مرتبط با پروژه‌های واقعی
+  function renderSkills() {
+    skillsGrid.innerHTML = skills.map((s, i) => {
+      const tags = language === 'fa' ? s.tagsFa : s.tagsEn;
+      return `<article class="skill-card content-card reveal" style="--delay:${i * 45}ms"><span class="skill-icon" aria-hidden="true">${s.icon}</span><h3 data-fa="${s.fa}" data-en="${s.en}">${s[language]}</h3><p data-fa="${s.descFa}" data-en="${s.descEn}">${language === 'fa' ? s.descFa : s.descEn}</p><div class="skill-tags">${tags.map(t => `<span>${t}</span>`).join('')}</div></article>`;
+    }).join('');
+  }
+  // ترجمه تمام اجزایی که دو نسخه زبانی دارند؛ شامل جهت صفحه و عنوان سند
+  function setLanguage(next, animate = true) {
+    language = next;
+    const root = document.documentElement;
+    root.lang = next;
+    root.dir = next === 'fa' ? 'rtl' : 'ltr';
+    document.title = next === 'fa' ? 'علی امراللهی | مهندسی برق، انرژی و توسعه نرم‌افزار' : 'Ali Amrollahi | Electrical Engineering, Energy & Software';
+    document.querySelectorAll('[data-fa][data-en]').forEach(el => {
+      const value = el.dataset[next];
+      if (value == null) return;
+      if (/<\/?(em|strong|b|i|span)>/.test(value)) el.innerHTML = value;
+      else el.textContent = value;
+      if (animate && !reducedMotion) {
+        el.classList.remove('language-transition');
+        void el.offsetWidth;
+        el.classList.add('language-transition');
+      }
+    });
+    const languageButton = document.getElementById('languageToggle');
+    languageButton.classList.remove('is-changing');
+    if (animate && !reducedMotion) { void languageButton.offsetWidth; languageButton.classList.add('is-changing'); }
+    languageButton.setAttribute('aria-label', next === 'fa' ? 'Switch language to English' : 'تغییر زبان به فارسی');
+    languageButton.setAttribute('aria-pressed', String(next === 'en'));
+    renderProjects(); renderSkills(); observeReveals();
+    try { localStorage.setItem('ali-site-language', next); } catch (_) { /* در مرورگرهای بدون ذخیره‌سازی، زبان فقط برای همین نشست اعمال می‌شود. */ }
+  }
+  // تغییر پوسته با موج دایره‌ای؛ در مرورگرهای فاقد پشتیبانی نیز پوسته عوض می‌شود.
+  function toggleTheme(event) {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const button = document.getElementById('themeToggle');
+    if (!reducedMotion) {
+      const rect = button.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'theme-ripple';
+      ripple.style.left = `${rect.left + rect.width / 2 - 12}px`;
+      ripple.style.top = `${rect.top + rect.height / 2 - 12}px`;
+      ripple.style.background = next === 'dark' ? '#081421' : '#f5f8fc';
+      document.body.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 750);
+    }
+    root.dataset.theme = next;
+    button.setAttribute('aria-pressed', String(next === 'dark'));
+    try { localStorage.setItem('ali-site-theme', next); } catch (_) { /* سایت بدون ذخیره‌سازی هم کار می‌کند. */ }
+  }
+  // نمایش تدریجی کارت‌ها هنگام اسکرول؛ فاصله کوتاه برای ورود مرتب کارت‌ها
+  let observer;
+  function observeReveals() {
+    if (observer) observer.disconnect();
+    const items = document.querySelectorAll('.reveal:not(.is-visible)');
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(getComputedStyle(entry.target).getPropertyValue('--delay'), 10) || 0;
+          window.setTimeout(() => entry.target.classList.add('is-visible'), Math.min(delay, 280));
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    items.forEach(el => observer.observe(el));
+  }
+  // منوی موبایل به‌صورت کشویی و با بسته‌شدن بعد از انتخاب بخش
+  const mobileMenu = document.getElementById('mobileMenu');
+  const nav = document.getElementById('mainNav');
+  mobileMenu.addEventListener('click', () => {
+    const opened = nav.classList.toggle('open');
+    mobileMenu.setAttribute('aria-expanded', String(opened));
+    mobileMenu.textContent = opened ? '×' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open'); mobileMenu.setAttribute('aria-expanded', 'false'); mobileMenu.textContent = '☰';
+  }));
+  // نوار پیشرفت اسکرول
+  const progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = `${amount}%`;
+  }, { passive: true });
+  // سال جاری در پاورقی
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+  document.getElementById('languageToggle').addEventListener('click', () => setLanguage(language === 'fa' ? 'en' : 'fa'));
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+  // بازیابی تنظیمات قبلی، در صورت فعال بودن localStorage
+  try {
+    const savedTheme = localStorage.getItem('ali-site-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    const savedLanguage = localStorage.getItem('ali-site-language');
+    if (savedLanguage === 'en' || savedLanguage === 'fa') language = savedLanguage;
+  } catch (_) { /* تنظیمات پیش‌فرض حفظ می‌شود. */ }
+  renderProjects(); renderSkills(); setLanguage(language, false); observeReveals();
+})();
