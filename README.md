@@ -34,6 +34,8 @@ HTML5 · CSS3 · JavaScript · Firebase Authentication · GitHub Pages · SVG
 - [پروفایل GitHub](https://github.com/engaliamrollahi)
 - [مخزن وب‌سایت](https://github.com/engaliamrollahi/EngAliAmrollahi.github.io)
 - [رزومه آنلاین](https://cvbuilder.me/resume/fa/634fe4d8-b482-4466-a8d0-229762e5b4d3)
+- [پروفایل دانشگاه یزد](https://yazd.ac.ir/people/amrollahi)
+
 ---
 
 © علی امراللهی — تمامی حقوق محتوای شخصی محفوظ است.

@@ -74,6 +74,22 @@
     renderProjects(); renderSkills(); observeReveals();
     try { localStorage.setItem('ali-site-language', next); } catch (_) { /* در مرورگرهای بدون ذخیره‌سازی، زبان فقط برای همین نشست اعمال می‌شود. */ }
   }
+  // موج دایره‌ای هماهنگ با تغییر پوسته برای تغییر زبان نیز اجرا می‌شود.
+  function toggleLanguage() {
+    const button = document.getElementById('languageToggle');
+    const next = language === 'fa' ? 'en' : 'fa';
+    if (!reducedMotion) {
+      const rect = button.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'language-ripple';
+      ripple.style.left = `${rect.left + rect.width / 2 - 12}px`;
+      ripple.style.top = `${rect.top + rect.height / 2 - 12}px`;
+      ripple.style.background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      document.body.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 750);
+    }
+    setLanguage(next);
+  }
   // تغییر پوسته با موج دایره‌ای؛ در مرورگرهای فاقد پشتیبانی نیز پوسته عوض می‌شود.
   function toggleTheme(event) {
     const root = document.documentElement;
@@ -133,7 +149,7 @@
   }, { passive: true });
   // سال جاری در پاورقی
   document.getElementById('currentYear').textContent = new Date().getFullYear();
-  document.getElementById('languageToggle').addEventListener('click', () => setLanguage(language === 'fa' ? 'en' : 'fa'));
+  document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
   document.getElementById('themeToggle').addEventListener('click', toggleTheme);
   // بازیابی تنظیمات قبلی، در صورت فعال بودن localStorage
   try {

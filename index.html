@@ -19,7 +19,12 @@
     </nav>
     <div class="header-controls">
       <button class="theme-switch" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر حالت روشن و تاریک" aria-pressed="false"><span class="theme-track"><span class="theme-orb"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v2.2m0 16.6v2.2M1.5 12h2.2m16.6 0h2.2M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6m0-15.6-1.6 1.6M5.8 18.2l-1.6 1.6"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.8 8.8 0 0 1 8.5 3.6 9 9 0 1 0 20.5 15.5Z"/><path d="m16.5 3 .6 1.8 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6Z"/></svg></span></span></button>
-      <button class="language-switch" id="languageToggle" type="button" aria-label="تغییر زبان / Change language"><span class="flag" aria-hidden="true">🇮🇷</span><span class="language-code">FA</span><span class="language-slash">/</span><span class="flag flag-en" aria-hidden="true">🇬🇧</span><span class="language-code">EN</span></button>
+      <button class="language-switch" id="languageToggle" type="button" aria-label="تغییر زبان / Change language" title="فارسی / English">
+        <span class="flag flag-fa" aria-label="پرچم ایران" role="img"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#239f40"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.66" width="24" height="5.34" fill="#da0000"/><g fill="#da0000"><path d="M11.2 6.1 12 7l.8-.9-.3 1.3.8.7-1.3-.1-1.3.1.8-.7z"/><path d="M12 5.8v4.4" stroke="#da0000" stroke-width=".45"/></g></svg></span>
+        <span class="language-code">FA</span><span class="language-slash">/</span>
+        <span class="flag flag-en" aria-label="پرچم بریتانیا" role="img"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="3.4"/><path d="M0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="2.5"/></svg></span>
+        <span class="language-code">EN</span>
+      </button>
       <!-- دکمه اعلان‌ها و وضعیت حساب کاربری -->
       <button class="notify-trigger" id="notificationButton" type="button" aria-label="اعلان‌ها" aria-expanded="false" aria-controls="notificationPanel" title="اعلان‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i id="notificationBadge">2</i></button>
       <button class="account-trigger" id="accountButton" type="button" aria-haspopup="dialog"><span class="account-avatar" id="accountAvatar">ع</span><span id="accountButtonText">ورود / ثبت‌نام</span></button>
@@ -44,8 +49,8 @@
         <div class="hero-metrics"><div><strong>10 MW</strong><span data-fa="ظرفیت نیروگاه خورشیدی" data-en="Solar Plant Capacity">ظرفیت نیروگاه خورشیدی</span></div><div><strong>Android</strong><span data-fa="توسعه اپلیکیشن" data-en="App Development">توسعه اپلیکیشن</span></div><div><strong>PhD</strong><span data-fa="سیستم‌های قدرت" data-en="Power Systems">سیستم‌های قدرت</span></div></div>
       </div>
       <div class="hero-visual reveal">
-        <div class="visual-backdrop"></div><img class="hero-illustration" src="assets/images/hero-engineering.svg" alt="تصویرسازی مهندسی برق و انرژی">
-        <div class="hero-caption"><img src="assets/images/favicon.svg" alt=""><div><strong data-fa="مهندسی برق و انرژی" data-en="Electrical Power & Energy">مهندسی برق و انرژی</strong><span data-fa="صنعت · پژوهش · نرم‌افزار" data-en="Industry · Research · Software">صنعت · پژوهش · نرم‌افزار</span></div></div>
+        <div class="visual-backdrop"></div><figure class="hero-photo-frame"><img class="hero-portrait" src="assets/images/profile/ali-amrollahi-original.png" alt="عکس اصلی علی امراللهی؛ بدون تغییر چهره" fetchpriority="high"><span class="photo-frame-glint" aria-hidden="true"></span></figure>
+        <div class="hero-caption"><img src="assets/images/favicon.svg" alt=""><div><strong data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</strong><span data-fa="مهندسی برق · انرژی · نرم‌افزار" data-en="Electrical Engineering · Energy · Software">مهندسی برق · انرژی · نرم‌افزار</span></div></div>
         <div class="float-chip chip-solar"><span>☀</span><span data-fa="انرژی خورشیدی" data-en="Solar Energy">انرژی خورشیدی</span></div><div class="float-chip chip-control"><span>⌘</span><span data-fa="اتاق فرمان و کنترل" data-en="Control Room">اتاق فرمان و کنترل</span></div><div class="float-chip chip-code"><span>⌘</span><span data-fa="توسعه نرم‌افزار" data-en="Software Development">توسعه نرم‌افزار</span></div>
       </div>
     </section>
