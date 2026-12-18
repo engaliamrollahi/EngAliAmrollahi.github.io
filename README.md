@@ -36,9 +36,9 @@ HTML5، CSS3، JavaScript، CSS Animations، Bootstrap 5، Lucide Icons، AOS، 
 - `assets/css/features/` و `assets/js/features/`: پوشه‌های موضوعی برای تفکیک مرحله‌ای قابلیت‌ها؛ توضیح هرکدام داخل `README-fa.md` قرار دارد. برای حفظ پایداری فعلی، منطق تعاملی موجود فعلاً در دو فایل اصلی `assets/js/core/` متمرکز است.
 
 ## دستیار هوشمند و حساب کاربری
-نسخه وب دارای رابط دستیار Gemini، ورود با Google/ایمیل و ذخیره تاریخچه گفت‌وگو برای هر حساب است. برای فعال‌شدن سرویس‌های آنلاین باید پروژه Firebase شخصی را در `assets/js/auth/firebase-config.js` تنظیم کنید، Firebase AI Logic و App Check را فعال کنید و قوانین Firestore موجود در `firebase/firestore.rules` را منتشر کنید. تا قبل از این تنظیمات، کدها و رابط آماده‌اند اما سرویس ابری فعال نیست.
+نسخه وب دارای رابط دستیار Gemini، ورود با Google/ایمیل و ذخیره تاریخچه گفت‌وگو برای هر حساب است. برای فعال‌شدن سرویس‌های آنلاین باید پروژه Firebase شخصی را در `assets/js/auth/firebase-config.js` تنظیم کنید، Firebase AI Logic و App Check را فعال کنید و قوانین Firestore موجود در `assets/firebase/firestore.rules` را منتشر کنید. تا قبل از این تنظیمات، کدها و رابط آماده‌اند اما سرویس ابری فعال نیست.
 
-برای آماده‌سازی همگام‌سازی با نسخه اندروید، پوشه `android-integration/` شامل نمونه مخزن تاریخچه و راهنمای اتصال است. در مخزن Android فعلی Auth و Firestore هنوز به‌طور کامل به تاریخچه گفت‌وگو متصل نشده‌اند؛ مراحل تکمیل در راهنما مشخص شده‌اند.
+برای آماده‌سازی همگام‌سازی با نسخه اندروید، پوشه `assets/android-integration/` شامل نمونه مخزن تاریخچه و راهنمای اتصال است. در مخزن Android فعلی Auth و Firestore هنوز به‌طور کامل به تاریخچه گفت‌وگو متصل نشده‌اند؛ مراحل تکمیل در راهنما مشخص شده‌اند.
 
 
 ---
@@ -140,7 +140,7 @@ https://docs.github.com/pages
 
 ب) ایجاد پایگاه داده و قوانین امنیتی
 1. در Firebase Console، Cloud Firestore را ایجاد کنید.
-2. محتوای فایل firebase/firestore.rules را در بخش Firestore > Rules منتشر کنید.
+2. محتوای فایل assets/firebase/firestore.rules را در بخش Firestore > Rules منتشر کنید.
 3. قوانین هر کاربر را فقط به اسناد زیر محدود می‌کند: users/{uid}/conversations/{conversationId}/messages/{messageId}. کاربر فقط به داده‌هایی دسترسی دارد که UID آن با حساب واردشده برابر است.
 4. پس از ورود، دستیار شناسه کاربر را از Firebase Authentication می‌گیرد و تاریخچه را در همین مسیر ذخیره می‌کند.
 
@@ -153,9 +153,9 @@ https://docs.github.com/pages
 
 6) همگام‌سازی تاریخچه با اپلیکیشن Android
 ----------------------------------------
-مخزن Android موجود در نسخه بررسی‌شده، Firebase AI Logic و App Check را دارد، اما Firebase Authentication و Firestore در app/build.gradle.kts کامنت شده‌اند و ذخیره‌سازی مشترک تاریخچه در کد فعلی فعال نیست. این ZIP پوشه android-integration/ChatHistoryRepository.kt و راهنمای فارسی آن را به‌عنوان پل پیاده‌سازی فراهم می‌کند.
+مخزن Android موجود در نسخه بررسی‌شده، Firebase AI Logic و App Check را دارد، اما Firebase Authentication و Firestore در app/build.gradle.kts کامنت شده‌اند و ذخیره‌سازی مشترک تاریخچه در کد فعلی فعال نیست. این ZIP پوشه assets/android-integration/ChatHistoryRepository.kt و راهنمای فارسی آن را به‌عنوان پل پیاده‌سازی فراهم می‌کند.
 
-برای همگام‌سازی واقعی، در Android Studio همان Firebase project را تنظیم کنید، Firebase Authentication و Firestore را فعال کنید، aliasهای وابستگی‌های Firebase Auth و Firestore را در Gradle اضافه کنید، و پس از ورود کاربر از همان UID و مسیر Firestore استفاده کنید. جزئیات گام‌به‌گام در android-integration/README-fa.md آمده است. تا انجام این مراحل، تاریخچه وب و APK به‌صورت خودکار همگام نمی‌شوند.
+برای همگام‌سازی واقعی، در Android Studio همان Firebase project را تنظیم کنید، Firebase Authentication و Firestore را فعال کنید، aliasهای وابستگی‌های Firebase Auth و Firestore را در Gradle اضافه کنید، و پس از ورود کاربر از همان UID و مسیر Firestore استفاده کنید. جزئیات گام‌به‌گام در assets/android-integration/README-fa.md آمده است. تا انجام این مراحل، تاریخچه وب و APK به‌صورت خودکار همگام نمی‌شوند.
 
 7) منابع رسمی
 --------------
