@@ -1,0 +1,23 @@
+/* Modern enhancement layer; custom site styles remain the source of truth. */
+:root { --motion-fast: 180ms; --motion-smooth: 420ms; }
+html { scroll-behavior: smooth; }
+.section[data-aos] { will-change: transform, opacity; }
+.publication-swiper { overflow: hidden; padding: 8px 3px 20px; }
+.publication-swiper .swiper-wrapper { align-items: stretch; }
+.publication-swiper .swiper-slide { height: auto; }
+.publication-slider-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 12px; }
+.slider-arrow { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink); background: var(--surface); font-size: 26px; line-height: 1; cursor: pointer; transition: transform var(--motion-fast), border-color var(--motion-fast), background var(--motion-fast); }
+.slider-arrow:hover { transform: translateY(-2px); border-color: var(--primary-2); background: var(--surface-2); }
+.publication-pagination { display: flex; align-items: center; justify-content: center; gap: 7px; width: auto !important; }
+.publication-pagination .swiper-pagination-bullet { width: 7px; height: 7px; background: var(--muted); opacity: .5; }
+.publication-pagination .swiper-pagination-bullet-active { width: 22px; border-radius: 8px; background: var(--primary-2); opacity: 1; }
+.chart-card { padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.chart-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.chart-card-heading h3 { margin: 7px 0 0; font-size: clamp(1.05rem, 2vw, 1.35rem); }
+.chart-kicker { color: var(--primary-2); font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
+.chart-pill { border: 1px solid var(--line); background: var(--surface-2); color: var(--primary-2); border-radius: 999px; padding: 6px 12px; font-size: .8rem; font-weight: 700; }
+.chart-canvas-wrap { height: clamp(230px, 35vw, 350px); position: relative; }
+.chart-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.8; }
+.search-match { outline: 2px solid var(--primary-2) !important; outline-offset: 5px; box-shadow: 0 0 0 8px rgba(59,130,246,.1), var(--shadow-hover) !important; }
+@media (max-width: 640px) { .chart-card-heading { align-items: flex-start; } .publication-slider-controls { margin-top: 4px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
