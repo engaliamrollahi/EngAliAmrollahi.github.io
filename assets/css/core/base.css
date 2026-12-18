@@ -102,3 +102,52 @@ body{font-family:var(--site-font,Tahoma,"Segoe UI",Arial,sans-serif);font-size:v
 .ai-chat-panel[hidden]{display:none}.ai-chat-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;background:linear-gradient(120deg,#0b2037,#105b70);color:#fff}.ai-chat-brand{display:flex;align-items:center;gap:10px;min-width:0}.ai-chat-spark{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:13px;background:rgba(255,255,255,.13);font-size:21px}.ai-chat-brand strong,.ai-chat-brand small{display:block}.ai-chat-brand strong{font-size:12px}.ai-chat-brand small{margin-top:3px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c5e8ef;font-size:9px}.ai-chat-head-actions{display:flex;gap:5px}.ai-chat-head-actions button{width:32px;height:32px;border:1px solid #ffffff35;border-radius:10px;background:#ffffff13;color:white;font-size:21px;cursor:pointer}.ai-chat-toolbar{display:flex;align-items:center;gap:9px;padding:10px 13px;border-bottom:1px solid var(--line);font-size:10px}.ai-chat-toolbar label{flex-shrink:0;color:var(--muted)}.ai-chat-toolbar select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px;background:var(--bg);color:var(--ink);font:inherit}.ai-chat-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:15px;background:radial-gradient(ellipse at top,rgba(52,163,184,.07),transparent 65%),var(--bg)}.ai-chat-welcome{margin:auto;text-align:center;max-width:260px;padding:20px 10px;color:var(--muted)}.ai-chat-welcome>span{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 13px;border-radius:16px;background:var(--surface-2);color:var(--primary);font-size:26px}.ai-chat-welcome strong{display:block;color:var(--ink);font-size:14px}.ai-chat-welcome p{font-size:11px;line-height:1.9}.ai-message{max-width:91%;padding:10px 12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow-wrap:anywhere;animation:ai-message-in .2s ease}.ai-message.from-user{align-self:flex-end;background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-color:color-mix(in srgb,var(--primary) 28%,var(--line));border-end-end-radius:5px}.ai-message.from-ai{align-self:flex-start;border-end-start-radius:5px}.ai-message-role{display:block;margin-bottom:4px;color:var(--primary);font-size:9px;font-weight:900}.ai-message p{margin:0;font-size:11px;line-height:1.9;white-space:normal}.ai-message.is-pending p{color:var(--muted);animation:ai-pulse 1.1s infinite alternate}.ai-chat-form{display:flex;align-items:flex-end;gap:8px;padding:11px;border-top:1px solid var(--line);background:var(--surface)}.ai-chat-form textarea{flex:1;min-width:0;max-height:120px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px;line-height:1.8;outline:none}.ai-chat-form textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}.ai-chat-form button{width:41px;height:41px;flex:0 0 41px;border:0;border-radius:13px;background:var(--primary);color:white;font-size:18px;cursor:pointer}.ai-chat-form button:disabled{opacity:.55;cursor:wait}.ai-chat-footnote{padding:7px 12px 10px;background:var(--surface);color:var(--muted);font-size:9px;line-height:1.7}.light .ai-chat-panel{box-shadow:0 25px 80px rgba(18,43,69,.22)}
 @keyframes ai-chat-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes ai-message-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes ai-pulse{from{opacity:.45}to{opacity:1}}
 @media(max-width:520px){.ai-chat-launcher{inset-inline-end:15px;bottom:15px;width:55px;height:55px;border-radius:19px}.ai-chat-panel{inset-inline:10px;bottom:80px;width:auto;height:min(70dvh,620px);border-radius:20px}.ai-chat-brand strong{font-size:11px}}
+
+/* اصلاحات نهایی رابط: تم روشن واقعی برای بخش معرفی و کنترل‌های جمع‌وجورتر */
+/* در تم روشن، کارت معرفی نباید پس‌زمینه سرمه‌ای ثابت داشته باشد. */
+html[data-theme="light"] .hero,
+html:not([data-theme="dark"]) .hero{background:radial-gradient(ellipse at 92% 50%,rgba(0,115,255,.10),transparent 35%),linear-gradient(110deg,#f5f9ff 0%,#eaf3ff 52%,#f8fbff 100%);}
+html[data-theme="light"] .hero::before,
+html:not([data-theme="dark"]) .hero::before{background:linear-gradient(90deg,rgba(245,249,255,.10) 0%,rgba(245,249,255,.50) 38%,#f4f8ff 68%),url("../images/solar-field.svg") left center/auto 100% no-repeat;opacity:.34;}
+html[data-theme="light"] .hero h1,
+html:not([data-theme="dark"]) .hero h1{color:#13263c;}
+html[data-theme="light"] .hero h1 em,
+html:not([data-theme="dark"]) .hero h1 em{background:linear-gradient(100deg,#123b64,#1672b8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+html[data-theme="light"] .hero h2,
+html:not([data-theme="dark"]) .hero h2{color:#17659d;}
+html[data-theme="light"] .hero-description,
+html:not([data-theme="dark"]) .hero-description{color:#465b70;}
+html[data-theme="light"] .hero .availability,
+html:not([data-theme="dark"]) .hero .availability{background:#ffffffd9;border-color:#cbdced;color:#43576b;}
+html[data-theme="light"] .hero-caption,
+html:not([data-theme="dark"]) .hero-caption{background:#ffffffed;border-color:#c7d9eb;color:#18324b;}
+html[data-theme="light"] .hero-caption span,
+html:not([data-theme="dark"]) .hero-caption span{color:#49657e;}
+html[data-theme="light"] .hero-metrics,
+html:not([data-theme="dark"]) .hero-metrics{border-top-color:#cbdced;}
+html[data-theme="light"] .hero-metrics div,
+html:not([data-theme="dark"]) .hero-metrics div{border-inline-start-color:#cbdced;}
+/* تم تاریک برای معرفی و قاب عکس همچنان حفظ می‌شود. */
+.theme-switch,.theme-track{width:50px;height:30px;flex-basis:50px;}
+.theme-track{height:30px;}
+.theme-orb{width:22px;height:22px;top:3px;left:3px;}
+.theme-orb svg{width:15px;height:15px;}
+html[data-theme="dark"] .theme-orb{left:calc(100% - 25px);}
+.language-switch{width:94px;flex-basis:94px;height:32px;}
+.language-track{height:30px;}
+.language-name{font-size:11px;left:39px;right:8px;}
+html[dir="ltr"] .language-name{left:8px;right:39px;}
+.language-orb{width:23px;height:23px;top:3px;right:3px;}
+.language-orb .flag,.language-orb .flag svg{width:19px;height:13px;}
+html[dir="ltr"] .language-orb{left:3px;}
+.settings-trigger{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--surface);border:1px solid var(--line);color:var(--primary-2);box-shadow:0 3px 10px rgba(0,0,0,.08);}
+.settings-trigger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.settings-trigger:hover{transform:rotate(25deg);box-shadow:0 5px 14px rgba(37,99,235,.16);}
+.account-trigger{width:40px;height:40px;min-height:40px;flex:0 0 40px;border-radius:12px;padding:0;background:var(--surface);border:1px solid var(--line);color:var(--primary);box-shadow:0 3px 10px rgba(0,0,0,.06);}
+.account-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:var(--surface-2);color:var(--primary);}
+.account-avatar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;}
+.account-avatar svg circle{fill:none;}
+.contact-section{padding-block:58px 76px;}
+@media(max-width:1050px){.theme-switch,.theme-track{width:46px;flex-basis:46px}.theme-track{width:46px}.language-switch{width:88px;flex-basis:88px}.language-name{font-size:10px}}
+@media(max-width:780px){.theme-switch,.theme-track{width:42px;flex-basis:42px}.theme-track{width:42px;height:28px}.theme-orb{width:20px;height:20px;top:3px;left:3px}html[data-theme="dark"] .theme-orb{left:calc(100% - 23px)}.language-switch{width:82px;flex-basis:82px;height:30px}.language-track{height:28px}.language-name{font-size:10px;left:34px;right:5px}html[dir="ltr"] .language-name{left:5px;right:34px}.language-orb{width:21px;height:21px;top:3px;right:3px}.language-orb .flag,.language-orb .flag svg{width:17px;height:12px}.settings-trigger{width:32px;height:32px;flex-basis:32px}.account-trigger{width:36px;height:36px;min-height:36px;flex-basis:36px}.account-avatar{width:29px;height:29px;flex-basis:29px}.account-avatar svg{width:23px;height:23px}}
+@media(max-width:420px){.theme-switch,.theme-track{width:38px;flex-basis:38px}.theme-track{width:38px;height:26px}.theme-orb{width:18px;height:18px;top:3px;left:3px}html[data-theme="dark"] .theme-orb{left:calc(100% - 21px)}.language-switch{width:76px;flex-basis:76px;height:28px}.language-track{height:26px}.language-name{font-size:9px;left:31px;right:4px}html[dir="ltr"] .language-name{left:4px;right:31px}.language-orb{width:19px;height:19px;top:3px;right:3px}.language-orb .flag,.language-orb .flag svg{width:15px;height:10px}.header-controls{gap:4px}}
