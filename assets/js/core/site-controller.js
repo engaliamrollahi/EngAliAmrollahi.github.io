@@ -79,21 +79,28 @@
     if (typeof applyVisualSettings === 'function') applyVisualSettings();
     try { localStorage.setItem('ali-site-language', next); } catch (_) { /* در مرورگرهای بدون ذخیره‌سازی، زبان فقط برای همین نشست اعمال می‌شود. */ }
   }
-  // موج دایره‌ای هماهنگ با تغییر پوسته برای تغییر زبان نیز اجرا می‌شود.
+  // تغییر زبان با افکت بلور سراسری و مکث دوثانیه‌ای؛ از کلیک‌های تکراری جلوگیری می‌شود.
+  let languageChangePending = false;
   function toggleLanguage() {
+    if (languageChangePending) return;
     const button = document.getElementById('languageToggle');
     const next = language === 'fa' ? 'en' : 'fa';
-    if (!reducedMotion) {
-      const rect = button.getBoundingClientRect();
-      const ripple = document.createElement('span');
-      ripple.className = 'language-ripple';
-      ripple.style.left = `${rect.left + rect.width / 2 - 12}px`;
-      ripple.style.top = `${rect.top + rect.height / 2 - 12}px`;
-      ripple.style.background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-      document.body.appendChild(ripple);
-      window.setTimeout(() => ripple.remove(), 750);
-    }
-    setLanguage(next);
+    languageChangePending = true;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    document.documentElement.classList.add('language-blur-active');
+    // در صورت فعال بودن کاهش حرکت نیز تغییر زبان با همان مکث انجام می‌شود، اما بدون بلور.
+    if (reducedMotion) document.documentElement.classList.add('language-no-blur');
+    window.setTimeout(() => {
+      setLanguage(next, false);
+      // کمی پس از اعمال متن جدید، بلور به‌آرامی محو می‌شود.
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('language-blur-active', 'language-no-blur');
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+        languageChangePending = false;
+      }, 420);
+    }, 2000);
   }
   // تغییر پوسته با موج دایره‌ای؛ در مرورگرهای فاقد پشتیبانی نیز پوسته عوض می‌شود.
   // کلید تم: بین حالت تاریک و روشن جابه‌جا می‌شود و انتخاب را در مرورگر ذخیره می‌کند.
