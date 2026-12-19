@@ -36,7 +36,7 @@ HTML5، CSS3، JavaScript، CSS Animations، Bootstrap 5، Lucide Icons، AOS، 
 - `assets/css/features/` و `assets/js/features/`: پوشه‌های موضوعی برای تفکیک مرحله‌ای قابلیت‌ها؛ توضیح هرکدام داخل `README-fa.md` قرار دارد. برای حفظ پایداری فعلی، منطق تعاملی موجود فعلاً در دو فایل اصلی `assets/js/core/` متمرکز است.
 
 ## دستیار هوشمند و حساب کاربری
-نسخه وب دارای رابط دستیار Gemini، ورود با Google/ایمیل و ذخیره تاریخچه گفت‌وگو برای هر حساب است. برای فعال‌شدن سرویس‌های آنلاین باید پروژه Firebase شخصی را در `assets/js/auth/firebase-config.js` تنظیم کنید، Firebase AI Logic و App Check را فعال کنید و قوانین Firestore موجود در `assets/firebase/firestore.rules` را منتشر کنید. تا قبل از این تنظیمات، کدها و رابط آماده‌اند اما سرویس ابری فعال نیست.
+نسخه وب دارای رابط دستیار Gemini، ورود با Google/ایمیل و ذخیره تاریخچه گفت‌وگو برای هر حساب است. برای فعال‌شدن سرویس‌های آنلاین باید پروژه Firebase شخصی را در `assets/js/auth/firebase-config.js` بررسی کنید، Firebase AI Logic و App Check را فعال کنید و قوانین Firestore موجود در `assets/firebase/firestore.rules` را منتشر کنید. تا قبل از این تنظیمات، کدها و رابط آماده‌اند اما سرویس ابری فعال نیست.
 
 برای آماده‌سازی همگام‌سازی با نسخه اندروید، پوشه `assets/android-integration/` شامل نمونه مخزن تاریخچه و راهنمای اتصال است. در مخزن Android فعلی Auth و Firestore هنوز به‌طور کامل به تاریخچه گفت‌وگو متصل نشده‌اند؛ مراحل تکمیل در راهنما مشخص شده‌اند.
 
@@ -72,11 +72,10 @@ Firebase فقط برای قابلیت‌های واقعی حساب کاربری 
 3. یک نام مانند Ali Amrollahi Website وارد و برنامه وب را ثبت کنید.
 4. تنظیمات Firebase برای برنامه وب را کپی کنید.
 
-ب) تکمیل فایل تنظیمات
-1. فایل زیر را باز کنید:
-   assets/js/auth/firebase-config.js
-2. مقادیر نمونه مانند YOUR_API_KEY و YOUR_PROJECT_ID را با مقادیر واقعی برنامه وب خود جایگزین کنید.
-3. فایل را ذخیره کنید و همراه بقیه فایل‌ها منتشر کنید.
+ب) بررسی فایل تنظیمات
+1. فایل `assets/js/auth/firebase-config.js` از قبل با تنظیمات Web App پروژه `ali-amrollahi-website` تکمیل شده است.
+2. اگر مقادیر پروژه در Firebase تغییر کرد، همین فایل را به‌روزرسانی کنید.
+3. کلید خصوصی سرویس‌اکانت یا Gemini API key را به این فایل اضافه نکنید.
 
 توجه امنیتی: تنظیمات Firebase Web config به‌طور معمول در سمت کاربر استفاده می‌شوند؛ کلید خصوصی سرویس‌اکانت، رمزها یا اطلاعات محرمانه سمت سرور را هرگز داخل سایت قرار ندهید.
 
@@ -132,23 +131,23 @@ https://docs.github.com/pages
 این نسخه از Firebase AI Logic برای وب و مدل gemini-4-hydrogen استفاده می‌کند. نام مدل مطابق مستندات فعلی Firebase AI Logic انتخاب شده است. برای فعال‌سازی واقعی باید مراحل زیر را در همان پروژه Firebase انجام دهید:
 
 الف) تکمیل پیکربندی وب
-1. فایل assets/js/auth/firebase-config.js را باز کنید.
-2. مقادیر apiKey، authDomain، projectId و appId را از تنظیمات Web App پروژه Firebase وارد کنید.
-3. برای App Check وب، برنامه Web را در Firebase Console > App Check ثبت کنید و کلید سایت reCAPTCHA Enterprise را در appCheckSiteKey همین فایل قرار دهید.
-4. Firebase AI Logic را از کنسول فعال کنید و Gemini Developer API را انتخاب کنید. از قرار دادن Gemini API key یا service-account key در کد سایت خودداری کنید.
+1. فایل `assets/js/auth/firebase-config.js` از قبل با تنظیمات Web App پروژه `ali-amrollahi-website` تکمیل شده است؛ اگر اطلاعات پروژه تغییر کرد، همان فایل را به‌روزرسانی کنید.
+2. در Firebase Console > App Check، برنامه وب را با reCAPTCHA Enterprise ثبت کنید و **Site key عمومی** را در `appCheckSiteKey` همین فایل قرار دهید. تا قبل از این کار، Gemini عمداً پیام راهنما نشان می‌دهد و درخواست ارسال نمی‌کند.
+3. Firebase AI Logic را از کنسول فعال کنید و Gemini Developer API را انتخاب کنید. از قرار دادن Gemini API key یا service-account key در کد سایت خودداری کنید.
 5. در Authentication، روش Google و Email/Password را فعال و دامنه engaliamrollahi.github.io را در Authorized domains ثبت کنید.
 
 ب) ایجاد پایگاه داده و قوانین امنیتی
 1. در Firebase Console، Cloud Firestore را ایجاد کنید.
 2. محتوای فایل assets/firebase/firestore.rules را در بخش Firestore > Rules منتشر کنید.
-3. قوانین هر کاربر را فقط به اسناد زیر محدود می‌کند: users/{uid}/conversations/{conversationId}/messages/{messageId}. کاربر فقط به داده‌هایی دسترسی دارد که UID آن با حساب واردشده برابر است.
-4. پس از ورود، دستیار شناسه کاربر را از Firebase Authentication می‌گیرد و تاریخچه را در همین مسیر ذخیره می‌کند.
+3. قوانین پروفایل را به `users/{uid}` و تاریخچه را به `users/{uid}/chats/{chatId}/messages/{messageId}` محدود می‌کند. کاربر فقط به داده‌هایی دسترسی دارد که UID آن با حساب واردشده برابر است.
+4. پس از ورود، پروفایل پایه کاربر در `users/{uid}` و تاریخچه چت در مسیر `chats` ذخیره می‌شود.
+5. پس از دریافت این نسخه، قوانین موجود در `assets/firebase/firestore.rules` را دوباره در Firestore > Rules منتشر کنید تا با مسیرهای کد هماهنگ باشند.
 
 ج) آزمایش وب
 - سایت را از طریق HTTPS منتشر کنید؛ اجرای ES modules و App Check را با بازکردن مستقیم فایل از file:// آزمایش نکنید.
 - ورود با Google را آزمایش کنید.
 - پنجره Gemini را باز کنید، چند پیام بفرستید، صفحه را تازه‌سازی و گفت‌وگوی قبلی را از فهرست انتخاب کنید.
-- در Firestore بررسی کنید که اسناد زیر users/{UID}/conversations ایجاد شده باشند.
+- در Firestore بررسی کنید که اسناد زیر users/{UID}/chats ایجاد شده باشند.
 - اگر درخواست Gemini رد شد، وضعیت Firebase AI Logic، App Check، دامنه مجاز و Console مرورگر را بررسی کنید.
 
 6) همگام‌سازی تاریخچه با اپلیکیشن Android
