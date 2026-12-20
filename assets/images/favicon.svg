@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Ali Amrollahi Solar Power Engineering</title><desc id="desc">Golden sun, blue solar panel, electrical pylon and silver gear on a navy background.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE58A"/><stop offset="1" stop-color="#F5A900"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54B7FF"/><stop offset="1" stop-color="#0759C7"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#8D9CB1"/></linearGradient></defs>
+<rect x="2" y="2" width="124" height="124" rx="28" fill="#0B1730" stroke="#1B3D67" stroke-width="2"/>
+<g stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"><path d="M35 17v7M35 55v7M12 40h7M51 40h7M19 24l5 5M46 51l5 5M19 56l5-5M46 29l5-5"/></g><circle cx="35" cy="40" r="16" fill="url(#gold)"/>
+<path d="M18 76 66 54 92 70 44 93Z" fill="url(#blue)" stroke="#BDE5FF" stroke-width="2"/><g stroke="#CDEBFF" stroke-width="1.5" opacity=".95"><path d="M30 70 56 84M42 64 68 78M54 59 80 73M34 69 25 79M48 63 39 85M62 58 53 90M76 62 67 84"/></g>
+<g fill="none" stroke="url(#silver)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M84 30 67 87M84 30 103 87M73 66h22M77 52h14M70 78h29M74 47 84 30 95 47M77 52l7 14 8-14M73 66l11 21 11-21"/></g>
+<path d="M17 103c18 9 48 10 75-1" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><path d="m91 94 9 8-11 4" fill="none" stroke="#FFC629" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

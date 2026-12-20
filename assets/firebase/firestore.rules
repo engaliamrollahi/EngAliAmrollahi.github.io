@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // هر کاربر فقط به پوشه خودش دسترسی دارد؛ مسیر برای وب و اندروید یکسان است.
+    match /users/{userId}/conversations/{conversationId} {
+      allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+      match /messages/{messageId} {
+        allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    // دسترسی عمومی به بقیه اسناد به‌صورت پیش‌فرض مسدود است.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -5,23 +5,40 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#081421"><meta name="description" content="وب‌سایت رسمی علی امراللهی؛ مهندس برق، مدیر بهره‌برداری نیروگاه خورشیدی، توسعه‌دهنده اندروید و وب و دانشجوی دکتری سیستم‌های قدرت.">
   <title>علی امراللهی | مهندسی برق، انرژی و توسعه نرم‌افزار</title>
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Ali Amrollahi | علی امراللهی">
+  <meta property="og:title" content="علی امراللهی | مهندس برق و پژوهشگر سیستم‌های قدرت">
+  <meta property="og:description" content="رزومه و نمونه‌کارهای علی امراللهی در مهندسی سیستم‌های قدرت، انرژی خورشیدی و توسعه وب و اندروید.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/power-mark.webp" type="image/webp">
   <!-- Enhancement libraries: graceful fallbacks remain in the local CSS/JS. -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/core/base.css">
   <link rel="stylesheet" href="assets/css/core/enhancements.css">
+  <link rel="stylesheet" href="assets/css/core/power-dashboard.css">
+  <script>
+    document.addEventListener('error', (event) => {
+      const image = event.target;
+      if (image instanceof HTMLImageElement && image.classList.contains('power-portrait') && image.hasAttribute('srcset')) {
+        image.removeAttribute('srcset');
+      }
+    }, true);
+  </script>
 </head>
 <body>
   <!-- نوار پیشرفت اسکرول: نشان می‌دهد چه مقدار از صفحه پیموده شده است. -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <!-- سربرگ: لوگو، منوی بخش‌ها، جستجو، تم، تنظیمات، زبان، اعلان و حساب کاربری. -->
-  <header class="site-header" id="top">
-    <a class="brand" href="#home" aria-label="صفحه نخست"><img src="assets/images/brand-mark.svg" alt="لوگو"><span><b data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</b><small data-fa="مهندسی برق · انرژی · نرم‌افزار" data-en="Electrical Engineering · Energy · Software">مهندسی برق · انرژی · نرم‌افزار</small></span></a>
+  <header class="site-header power-header" id="top">
+    <a class="brand power-brand" href="#home" aria-label="Ali Amrollahi — صفحه نخست"><img src="img/power-mark.webp" alt="" width="107" height="91"><span><b>Ali Amrollahi</b><small>Power Systems Engineer &amp; Researcher</small></span></a>
     <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
-      <a href="#profile" data-fa="معرفی" data-en="Profile">معرفی</a><a href="#education" data-fa="تحصیلات" data-en="Education">تحصیلات</a><a href="#experience" data-fa="سوابق" data-en="Experience">سوابق</a><a href="#projects" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a><a href="#skills" data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</a><a href="#research" data-fa="پژوهش" data-en="Research">پژوهش</a><a href="#publications" data-fa="مقالات و تحقیقات" data-en="Articles & Research">مقالات و تحقیقات</a><a href="#contact" data-fa="ارتباط حرفه‌ای" data-en="Professional Contact">ارتباط حرفه‌ای</a>
+      <a class="power-home-link" href="#home"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#user"/></svg><span data-fa="خانه" data-en="Home">خانه</span></a>
+      <a href="#profile"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#code"/></svg><span data-fa="درباره من" data-en="About Me">درباره من</span></a>
+      <a href="#education"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#cap"/></svg><span data-fa="سوابق و تحصیلات" data-en="Career & Education">سوابق و تحصیلات</span></a>
+      <a href="#publications"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#book"/></svg><span data-fa="مقالات و پژوهش‌ها" data-en="Articles & Research">مقالات و پژوهش‌ها</span></a>
+      <a href="#contact"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#contact"/></svg><span data-fa="ارتباط حرفه‌ای" data-en="Professional Contact">ارتباط حرفه‌ای</span></a>
     </nav>
     <div class="header-controls">
       <form class="site-search" id="siteSearchForm" role="search">
@@ -33,7 +50,7 @@
       <button class="language-switch" id="languageToggle" type="button" aria-label="تغییر زبان / Change language" title="فارسی / English" aria-pressed="false">
         <span class="language-track"><span class="language-name" data-fa="فارسی" data-en="English">فارسی</span><span class="language-orb" aria-hidden="true">
           <span class="flag flag-fa"><svg viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#239f40"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.66" width="24" height="5.34" fill="#da0000"/><path d="M12 5.7v4.6M10.5 8l1.5-1.6L13.5 8 12 9.6Z" fill="#da0000"/></svg></span>
-          <span class="flag flag-en"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="3.4"/><path d="M0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="2.5"/></svg></span>
+          <span class="flag flag-en"><svg viewBox="0 0 24 16"><path fill="#fafbff" d="M0 0h24v16H0z"/><path stroke="#c92640" stroke-width="1.23" d="M0 .62h24M0 3.08h24M0 5.54h24M0 8h24M0 10.46h24M0 12.92h24M0 15.38h24"/><path fill="#25477e" d="M0 0h11v8.62H0z"/><path stroke="#fff" stroke-width=".8" stroke-dasharray=".8 1.1" d="M1 1.5h9M2 3h9M1 4.5h9M2 6h9M1 7.5h9"/></svg></span>
         </span></span>
       </button>
       <!-- دکمه اعلان‌ها و وضعیت حساب کاربری -->
@@ -49,23 +66,84 @@
   </header>
   <!-- محتوای اصلی سایت؛ هر section یک بخش مستقل از رزومه است. -->
   <main id="home">
-    <!-- نمای آغازین؛ برچسب‌های شناور در جایگاه‌های جدا و بدون هم‌پوشانی -->
-    <section class="hero page-width">
-      <div class="hero-copy reveal">
-        <div class="availability"><span class="pulse-dot"></span><span data-fa="مهندس برق · مدیر نیروگاه خورشیدی · توسعه‌دهنده نرم‌افزار" data-en="Electrical Engineer · Solar Plant Manager · Software Developer">مهندس برق · مدیر نیروگاه خورشیدی · توسعه‌دهنده نرم‌افزار</span></div>
-        <p class="eyebrow" data-fa="رزومه حرفه‌ای و دانشگاهی" data-en="PROFESSIONAL & ACADEMIC PROFILE">رزومه حرفه‌ای و دانشگاهی</p>
-        <h1><span data-fa="علی" data-en="Ali">علی</span> <em data-fa="امراللهی" data-en="Amrollahi">امراللهی</em></h1>
-        <h2 data-fa="مهندسی برق، مدیریت بهره‌برداری نیروگاه و توسعه اندروید و وب" data-en="Electrical Engineering, Power Plant Operations & Android/Web Development">مهندسی برق، مدیریت بهره‌برداری نیروگاه و توسعه اندروید و وب</h2>
-        <p class="hero-description" data-fa="مدیر نیروگاه خورشیدی و فعال در اتاق فرمان و کنترل، با تجربه پایش تجهیزات نیروگاهی و عیب‌یابی عملیاتی؛ در کنار توسعه اپلیکیشن‌های اندرویدی و وب‌سایت‌های مستقل. دانشجوی دکتری مهندسی برق ـ سیستم‌های قدرت در دانشگاه یزد." data-en="Solar power plant manager working in the control room, with hands-on experience in plant monitoring and operational troubleshooting. I also develop Android applications and independent websites, and am pursuing a PhD in Electrical Engineering (Power Systems) at the University of Yazd.">مدیر نیروگاه خورشیدی و فعال در اتاق فرمان و کنترل، با تجربه پایش تجهیزات نیروگاهی و عیب‌یابی عملیاتی؛ در کنار توسعه اپلیکیشن‌های اندرویدی و وب‌سایت‌های مستقل. دانشجوی دکتری مهندسی برق ـ سیستم‌های قدرت در دانشگاه یزد.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#experience"><span data-fa="مشاهده سوابق کاری" data-en="Explore Experience">مشاهده سوابق کاری</span><span aria-hidden="true">↘</span></a><a class="button button-secondary" href="#projects"><span data-fa="پروژه‌های منتخب" data-en="Selected Projects">پروژه‌های منتخب</span><span aria-hidden="true">✦</span></a></div>
-        <div class="hero-metrics"><div><strong>10 MW</strong><span data-fa="ظرفیت نیروگاه خورشیدی" data-en="Solar Plant Capacity">ظرفیت نیروگاه خورشیدی</span></div><div><strong>Android</strong><span data-fa="توسعه اپلیکیشن" data-en="App Development">توسعه اپلیکیشن</span></div><div><strong>PhD</strong><span data-fa="سیستم‌های قدرت" data-en="Power Systems">سیستم‌های قدرت</span></div></div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="visual-backdrop"></div><figure class="hero-photo-frame"><img class="hero-portrait" src="assets/images/profile/ali-amrollahi-original.png" alt="عکس اصلی علی امراللهی؛ بدون تغییر چهره" fetchpriority="high"><span class="photo-frame-glint" aria-hidden="true"></span></figure>
-        <div class="hero-caption"><img src="assets/images/brand-mark.svg" alt=""><div><strong data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</strong><span data-fa="مهندسی برق · انرژی · نرم‌افزار" data-en="Electrical Engineering · Energy · Software">مهندسی برق · انرژی · نرم‌افزار</span></div></div>
-        <div class="float-chip chip-solar"><span>☀</span><span data-fa="انرژی خورشیدی" data-en="Solar Energy">انرژی خورشیدی</span></div><div class="float-chip chip-control"><span>⌘</span><span data-fa="اتاق فرمان و کنترل" data-en="Control Room">اتاق فرمان و کنترل</span></div><div class="float-chip chip-code"><span>⌘</span><span data-fa="توسعه نرم‌افزار" data-en="Software Development">توسعه نرم‌افزار</span></div>
+    <section class="power-hero" aria-labelledby="power-title">
+      <img class="power-portrait" src="img/ali-formal-portrait.webp" srcset="/.netlify/images?url=/img/ali-formal-portrait.webp&amp;w=480&amp;fm=webp 480w, /.netlify/images?url=/img/ali-formal-portrait.webp&amp;w=820&amp;fm=webp 820w, /.netlify/images?url=/img/ali-formal-portrait.webp&amp;w=1160&amp;fm=webp 1160w" sizes="(max-width: 700px) 82vw, 32vw" width="1440" height="1440" alt="پرترهٔ ویرایش‌شدهٔ علی امراللهی با کت سرمه‌ای و دستان ضربدری" fetchpriority="high">
+      <img class="power-landscape" src="img/solar-landscape.webp" alt="" width="572" height="426" fetchpriority="high">
+      <div class="power-hero-copy">
+        <h1 id="power-title" lang="en" dir="ltr">Ali <em>Amrollahi</em></h1>
+        <p class="power-byline" lang="en" dir="ltr">Power Systems Engineer &amp; Researcher</p>
+        <p class="power-motto" data-fa="مهندسی قدرت، <em>انرژی پاک، آینده‌ای روشن</em>" data-en="Power engineering, <em>clean energy, a brighter future</em>">مهندسی قدرت، <em>انرژی پاک، آینده‌ای روشن</em></p>
+        <p class="power-intro" data-fa="مدیر نیروگاه خورشیدی و پژوهشگر در حوزه مهندسی قدرت، با تمرکز بر توسعه انرژی‌های تجدیدپذیر و مدیریت هوشمند نیروگاه‌ها." data-en="Solar power plant manager and power systems researcher, focused on renewable energy and smarter plant operations.">مدیر نیروگاه خورشیدی و پژوهشگر در حوزه مهندسی قدرت،<br> با تمرکز بر توسعه انرژی‌های تجدیدپذیر و مدیریت هوشمند نیروگاه‌ها.</p>
+        <div class="power-actions">
+          <a class="power-button power-button-gold" href="#projects"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#send"/></svg><span data-fa="مشاهده پروژه‌ها" data-en="View Projects">مشاهده پروژه‌ها</span></a>
+          <a class="power-button power-button-blue" href="https://cvbuilder.me/resume/fa/634fe4d8-b482-4466-a8d0-229762e5b4d3" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#file"/></svg><span data-fa="مشاهده رزومه" data-en="View Résumé">مشاهده رزومه</span></a>
+        </div>
       </div>
     </section>
+
+    <div class="power-dashboard">
+      <nav class="power-feature-grid" aria-label="حوزه‌های فعالیت">
+        <a class="power-feature power-panel power-gold" href="#experience"><span class="power-feature-circle"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#bolt"/></svg></span><span><strong data-fa="مهندسی برق" data-en="Electrical Engineering">مهندسی برق</strong><small data-fa="با نگاهی به آینده" data-en="With an eye on the future">با نگاهی به آینده</small></span><span class="power-arrow"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg></span></a>
+        <a class="power-feature power-panel power-blue" href="#research"><span class="power-feature-circle"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#cap"/></svg></span><span><strong data-fa="پژوهش و نوآوری" data-en="Research & Innovation">پژوهش و نوآوری</strong><small data-fa="در سیستم‌های قدرت" data-en="In power systems">در سیستم‌های قدرت</small></span><span class="power-arrow"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg></span></a>
+        <a class="power-feature power-panel power-green" href="#fields"><span class="power-feature-circle"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#leaf"/></svg></span><span><strong data-fa="انرژی پاک و پایدار" data-en="Clean & Sustainable Energy">انرژی پاک و پایدار</strong><small data-fa="برای آینده‌ای سبزتر" data-en="For a greener future">برای آینده‌ای سبزتر</small></span><span class="power-arrow"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg></span></a>
+      </nav>
+
+      <section class="power-skills power-panel" aria-labelledby="power-skills-title">
+        <a class="power-panel-title" href="#skills"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#chart"/></svg><div><h2 id="power-skills-title" data-fa="مهارت‌های تخصصی" data-en="Technical Skills">مهارت‌های تخصصی</h2><small lang="en">Technical Skills</small></div></a>
+        <ul class="power-tech" dir="ltr" lang="en">
+          <li style="--tech:#ff7435"><span class="tech-mark tech-html"></span>HTML5</li>
+          <li style="--tech:#258dff"><span class="tech-mark tech-css"></span>CSS</li>
+          <li style="--tech:#ffdb2e"><span class="tech-mark tech-js"></span>JavaScript</li>
+          <li style="--tech:#9451ff"><span class="tech-mark tech-bootstrap"></span>Bootstrap</li>
+          <li style="--tech:#aa73ff"><span class="tech-mark tech-lucide"></span>Lucide</li>
+          <li style="--tech:#4ab8ff"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#aos"/></svg>AOS</li>
+          <li style="--tech:#29a5ff"><span class="tech-mark tech-swiper"></span>Swiper</li>
+          <li style="--tech:#19e65d"><span class="tech-mark tech-gsap"></span>GSAP</li>
+          <li style="--tech:#f79dae"><span class="tech-mark tech-chart"></span>Chart.js</li>
+          <li style="--tech:#ffc02e"><span class="tech-mark tech-firebase"></span>Firebase</li>
+          <li style="--tech:#93e943"><span class="tech-mark tech-android"></span>Android</li>
+        </ul>
+      </section>
+
+      <div class="power-detail-grid">
+        <section class="power-panel power-experience" aria-labelledby="power-experience-title">
+          <a class="power-panel-title" href="#experience"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#case"/></svg><div><h2 id="power-experience-title" data-fa="تجربه کاری" data-en="Work Experience">تجربه کاری</h2><small lang="en">Work Experience</small></div></a>
+          <ul>
+            <li><svg aria-hidden="true"><use href="assets/images/power-icons.svg#check"/></svg><span data-fa="مدیر نیروگاه خورشیدی" data-en="Solar Power Plant Manager">مدیر نیروگاه خورشیدی</span></li>
+            <li><svg aria-hidden="true"><use href="assets/images/power-icons.svg#check"/></svg><span data-fa="نیروگاه سیکل ترکیبی" data-en="Combined-Cycle Power Plant">نیروگاه سیکل ترکیبی</span></li>
+            <li><svg aria-hidden="true"><use href="assets/images/power-icons.svg#check"/></svg><span data-fa="توسعه نرم‌افزار و اپلیکیشن" data-en="Software & App Development">توسعه نرم‌افزار و اپلیکیشن</span></li>
+          </ul>
+        </section>
+
+        <section class="power-panel power-articles" aria-labelledby="power-articles-title">
+          <a class="power-panel-title" href="#publications"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#book"/></svg><div><h2 id="power-articles-title" data-fa="مقالات و پژوهش‌ها" data-en="Articles & Research">مقالات و پژوهش‌ها</h2><small lang="en">Articles &amp; Research</small></div></a>
+          <div class="power-article-feature">
+            <img src="img/grid-sunset.webp" alt="" width="310" height="128" loading="lazy">
+            <div><h3 data-fa="تحلیل و بهینه‌سازی شبکه قدرت با انرژی خورشیدی" data-en="Power grid analysis and optimization with solar energy">تحلیل و بهینه‌سازی<br>شبکه قدرت با انرژی خورشیدی</h3><a class="power-article-link" href="#research"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg><span data-fa="مشاهده پژوهش" data-en="View Research">مشاهده پژوهش</span></a></div>
+          </div>
+        </section>
+
+        <section class="power-panel power-projects" aria-labelledby="power-projects-title">
+          <a class="power-panel-title" href="#projects"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#cube"/></svg><div><h2 id="power-projects-title" data-fa="پروژه‌های من" data-en="My Projects">پروژه‌های من</h2><small lang="en">My Projects</small></div></a>
+          <div class="power-project-grid" dir="ltr" lang="en">
+            <a href="#projects" class="power-green"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#android"/></svg><span>Android Apps</span><span class="power-arrow"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg></span></a>
+            <a href="#project-website" class="power-blue"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#globe"/></svg><span>Web Projects</span><span class="power-arrow"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg></span></a>
+            <a href="#academic-projects" class="power-blue"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#solar"/></svg><span>Solar Energy</span><span class="power-arrow"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg></span></a>
+            <a href="#engineering-dashboard" class="power-blue"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#chart"/></svg><span>Data Analytics</span><span class="power-arrow"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#arrow"/></svg></span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="power-social-strip">
+      <div class="power-social-links">
+        <a href="https://github.com/engaliamrollahi" aria-label="GitHub"><span class="tech-mark tech-github"></span></a>
+        <a href="https://cvbuilder.me/resume/fa/634fe4d8-b482-4466-a8d0-229762e5b4d3" aria-label="رزومه آنلاین / Online Résumé"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#file"/></svg></a>
+        <a href="#contact" aria-label="ارتباط حرفه‌ای / Professional Contact"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#send"/></svg></a>
+      </div>
+      <small lang="en">© <span id="copyrightYear">2026</span> Ali Amrollahi. All rights reserved.</small>
+      <a class="power-footer-note" href="#home"><svg aria-hidden="true"><use href="assets/images/power-icons.svg#bolt"/></svg><span data-fa="با دانش و انرژی بسازیم ..." data-en="Build with knowledge and energy ...">با دانش و انرژی بسازیم ...</span></a>
+    </div>
 
     <!-- معرفی حرفه‌ای -->
     <section class="section page-width" id="profile" data-aos="fade-up"><div class="section-heading reveal"><div><span class="section-number">01 / PROFILE</span><p class="eyebrow" data-fa="درباره من" data-en="ABOUT ME">درباره من</p><h2 data-fa="پیوند صنعت، پژوهش و <em>فناوری</em>" data-en="Connecting Industry, Research & <em>Technology</em>">پیوند صنعت، پژوهش و <em>فناوری</em></h2></div><p data-fa="ترکیب نگاه عملیاتی نیروگاهی با توانایی توسعه محصول دیجیتال." data-en="Combining practical power-plant operations with digital product development.">ترکیب نگاه عملیاتی نیروگاهی با توانایی توسعه محصول دیجیتال.</p></div>
@@ -129,7 +207,7 @@
   <footer class="site-footer page-width"><a class="brand footer-brand" href="#top"><img src="assets/images/brand-mark.svg" alt="لوگو"><span><b data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</b><small data-fa="مهندسی برق · انرژی · نرم‌افزار" data-en="Electrical Engineering · Energy · Software">مهندسی برق · انرژی · نرم‌افزار</small></span></a><span class="copyright">© <span id="currentYear"></span> <span data-fa="علی امراللهی" data-en="Ali Amrollahi">علی امراللهی</span></span><a class="back-top" href="#top" data-fa="بازگشت به بالا ↑" data-en="Back to top ↑">بازگشت به بالا ↑</a></footer>
 
   <!-- دستیار Gemini؛ تاریخچه هر حساب در Cloud Firestore ذخیره می‌شود. -->
-  <button class="ai-chat-launcher" id="aiChatLauncher" type="button" aria-label="باز کردن دستیار هوشمند Gemini" title="دستیار هوشمند Gemini"><span>✦</span><b>AI</b></button>
+  <button class="ai-chat-launcher" id="aiChatLauncher" type="button" aria-label="باز کردن دستیار هوشمند Gemini" title="دستیار هوشمند Gemini" hidden><span>✦</span><b>AI</b></button>
   <section class="ai-chat-panel" id="aiChatPanel" aria-label="دستیار هوشمند Gemini" hidden>
     <header class="ai-chat-header"><div class="ai-chat-brand"><span class="ai-chat-spark">✦</span><div><strong>دستیار هوشمند Gemini</strong><small id="aiChatStatus">برای ذخیره تاریخچه وارد حساب شوید</small></div></div><div class="ai-chat-head-actions"><button id="aiNewChat" type="button" title="گفت‌وگوی جدید">＋</button><button id="aiChatClose" type="button" aria-label="بستن">×</button></div></header>
     <div class="ai-chat-toolbar"><label for="aiConversationSelect">گفت‌وگوهای قبلی</label><select id="aiConversationSelect"><option value="">گفت‌وگوی جدید</option></select></div>
@@ -143,7 +221,7 @@
       <button class="auth-close" id="authClose" type="button" aria-label="بستن پنجره">×</button>
       <div class="auth-brand"><img src="assets/images/brand-mark.svg" alt=""><span>حساب کاربری</span></div>
       <h2 id="authTitle">ورود به حساب</h2><p class="auth-subtitle" id="authSubtitle">برای ورود، از حساب گوگل یا ایمیل خود استفاده کنید.</p>
-      <div class="auth-config-warning" id="authConfigWarning">برای فعال‌شدن ورود واقعی، تنظیمات پروژه Firebase را در فایل <code>assets/js/firebase-config.js</code> وارد کنید.</div>
+      <div class="auth-config-warning" id="authConfigWarning" data-fa="ورود به حساب در این نسخه فعال نیست. رزومه و پروژه‌ها بدون حساب در دسترس‌اند." data-en="Account sign-in is not enabled on this deployment. The résumé and projects are available without an account.">ورود به حساب در این نسخه فعال نیست. رزومه و پروژه‌ها بدون حساب در دسترس‌اند.</div>
       <button class="google-signin" id="googleSignIn" type="button"><span class="google-g">G</span><span>ادامه با Google</span></button>
       <div class="auth-divider"><span>یا با ایمیل</span></div>
       <form id="emailAuthForm" class="auth-form">
@@ -176,8 +254,8 @@
       <button class="settings-close" id="settingsClose" type="button" aria-label="بستن تنظیمات">×</button>
       <div class="settings-heading"><span class="settings-heading-icon">⚙</span><div><h2 id="settingsTitle" data-fa="تنظیمات و شخصی‌سازی" data-en="Settings & Personalization">تنظیمات و شخصی‌سازی</h2><p data-fa="ظاهر سایت را مطابق سلیقه خودت تنظیم کن." data-en="Make the website look the way you like.">ظاهر سایت را مطابق سلیقه خودت تنظیم کن.</p></div></div>
       <div class="settings-content">
-        <label class="setting-field"><span data-fa="فونت فارسی" data-en="Persian font">فونت فارسی</span><select id="persianFont"><option value="Tahoma">Tahoma</option><option value="Vazirmatn">Vazirmatn</option><option value="IRANSans">ایران‌سنس / IRANSans</option><option value="Shabnam">شبنم / Shabnam</option><option value="Sahel">ساحل / Sahel</option><option value="Samim">صمیم / Samim</option><option value="Noto Sans Arabic">Noto Sans Arabic</option><option value="Segoe UI">Segoe UI</option></select></label>
-        <label class="setting-field"><span data-fa="فونت انگلیسی" data-en="English font">فونت انگلیسی</span><select id="englishFont"><option value="Segoe UI">Segoe UI</option><option value="Arial">Arial</option><option value="Roboto">Roboto</option><option value="Inter">Inter</option><option value="Poppins">Poppins</option><option value="Montserrat">Montserrat</option><option value="Georgia">Georgia</option><option value="Tahoma">Tahoma</option></select></label>
+        <label class="setting-field"><span data-fa="فونت فارسی" data-en="Persian font">فونت فارسی</span><select id="persianFont"><option value="Vazirmatn">Vazirmatn</option><option value="Tahoma">Tahoma</option><option value="IRANSans">ایران‌سنس / IRANSans</option><option value="Shabnam">شبنم / Shabnam</option><option value="Sahel">ساحل / Sahel</option><option value="Samim">صمیم / Samim</option><option value="Noto Sans Arabic">Noto Sans Arabic</option><option value="Segoe UI">Segoe UI</option></select></label>
+        <label class="setting-field"><span data-fa="فونت انگلیسی" data-en="English font">فونت انگلیسی</span><select id="englishFont"><option value="Manrope">Manrope</option><option value="Segoe UI">Segoe UI</option><option value="Arial">Arial</option><option value="Roboto">Roboto</option><option value="Inter">Inter</option><option value="Poppins">Poppins</option><option value="Montserrat">Montserrat</option><option value="Georgia">Georgia</option><option value="Tahoma">Tahoma</option></select></label>
         <label class="setting-field"><span data-fa="فونت دلخواه (فایل WOFF/WOFF2/TTF/OTF)" data-en="Custom font (WOFF/WOFF2/TTF/OTF)">فونت دلخواه (فایل WOFF/WOFF2/TTF/OTF)</span><input id="customFontFile" type="file" accept=".woff,.woff2,.ttf,.otf,font/woff,font/woff2,font/ttf,font/otf"><small data-fa="فونت انتخابی فقط در همین مرورگر و نشست فعال می‌شود." data-en="The uploaded font is applied locally in this browser session.">فونت انتخابی فقط در همین مرورگر و نشست فعال می‌شود.</small></label>
         <div class="setting-field range-setting"><label for="fontSize"><span data-fa="اندازه متن" data-en="Text size">اندازه متن</span><b id="fontSizeValue">16px</b></label><input id="fontSize" type="range" min="12" max="22" step="1" value="16"></div>
         <div class="setting-field range-setting"><label for="headingScale"><span data-fa="اندازه تیترها" data-en="Heading size">اندازه تیترها</span><b id="headingScaleValue">100%</b></label><input id="headingScale" type="range" min="85" max="125" step="5" value="100"></div>
