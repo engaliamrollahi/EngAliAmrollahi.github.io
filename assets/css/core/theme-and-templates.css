@@ -1,0 +1,133 @@
+/* =========================================================
+   Theme (Full Dark / Full Light) & Template 1 / Template 2
+   ========================================================= */
+
+:root[data-theme="dark"] {
+  --t-bg: #040b18;
+  --t-bg-2: #071327;
+  --t-surface: rgba(9, 22, 44, 0.94);
+  --t-surface-solid: #0a1830;
+  --t-header: rgba(4, 11, 24, 0.95);
+  --t-text: #f1f5f9;
+  --t-text-muted: #94a3b8;
+  --t-accent: #facc15;
+  --t-accent-2: #38bdf8;
+  --t-border: rgba(56, 189, 248, 0.24);
+  --t-input-bg: #0b1930;
+  --t-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --t-bg: #f1f5f9;
+  --t-bg-2: #e2e8f0;
+  --t-surface: #ffffff;
+  --t-surface-solid: #ffffff;
+  --t-header: rgba(255, 255, 255, 0.97);
+  --t-text: #0f172a;
+  --t-text-muted: #475569;
+  --t-accent: #b45309;
+  --t-accent-2: #0284c7;
+  --t-border: #cbd5e1;
+  --t-input-bg: #f8fafc;
+  --t-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}
+
+/* Global Dark / Light enforcement */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: var(--t-bg) !important;
+  color: var(--t-text) !important;
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background: var(--t-bg) !important;
+  color: var(--t-text) !important;
+}
+
+html[data-theme="light"] header,
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .power-header {
+  background: var(--t-header) !important;
+  border-bottom: 1px solid var(--t-border) !important;
+  color: var(--t-text) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .power-header {
+  background: var(--t-header) !important;
+  border-bottom: 1px solid var(--t-border) !important;
+  color: var(--t-text) !important;
+}
+
+html[data-theme="light"] section,
+html[data-theme="light"] main,
+html[data-theme="light"] footer,
+html[data-theme="light"] .power-dashboard,
+html[data-theme="light"] .power-hero,
+html[data-theme="light"] .power-card,
+html[data-theme="light"] .glass-card,
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .settings-dialog,
+html[data-theme="light"] .modal-content,
+html[data-theme="light"] .dropdown-menu {
+  background: var(--t-surface) !important;
+  color: var(--t-text) !important;
+  border-color: var(--t-border) !important;
+  box-shadow: var(--t-shadow) !important;
+}
+
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] h5,
+html[data-theme="light"] h6,
+html[data-theme="light"] p,
+html[data-theme="light"] span,
+html[data-theme="light"] li,
+html[data-theme="light"] label,
+html[data-theme="light"] b,
+html[data-theme="light"] strong,
+html[data-theme="light"] a {
+  color: var(--t-text) !important;
+}
+
+html[data-theme="light"] small,
+html[data-theme="light"] .muted,
+html[data-theme="light"] .subtitle {
+  color: var(--t-text-muted) !important;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background: var(--t-input-bg) !important;
+  color: var(--t-text) !important;
+  border: 1px solid var(--t-border) !important;
+}
+
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .main-nav a:hover {
+  color: var(--t-accent-2) !important;
+}
+
+/* Template 1 (Persian Default) & Template 2 (English) styling hooks */
+html[data-template="template1"] {
+  --template-accent: #facc15;
+}
+html[data-template="template2"] {
+  --template-accent: #38bdf8;
+}
+html[data-template="template2"] .power-header {
+  border-bottom-width: 2px;
+}
+.brand img, .power-brand img {
+  border-radius: 12px;
+  object-fit: cover;
+}
